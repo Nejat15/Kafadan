@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kafadan Gelme</title>
-<meta name="claude:search" content="Kafadan Gelme, called From The Dome in English, is a Turkish party word-guessing game for phones. One player holds the phone to their forehead, friends give clues, and tilts or taps mark each word as correct or passed before time runs out. It switches between Turkish and English, with thirty Turkish and twenty-seven English decks, Disney, Harry Potter names, cartoons, superheroes and supervillains, and Kemal Sunal films among them, song decks for the 2000s, 2010s and 2020s to hum, a hidden golden card worth three points, named players with turns, easier or child settings per player and a winner screen, a custom deck, offline install, three ways to play and team scoring, with a yellow illustrated look and a calico cat. Also: charades, alın oyunu, kelime tahmin, sessiz sinema, parti oyunu.">
+<meta name="claude:search" content="Kafadan Gelme, called From The Dome in English, is a Turkish party word-guessing game for phones. One player holds the phone to their forehead, friends give clues, and tilts or taps mark each word as correct or passed before time runs out. It switches between Turkish and English, with thirty-one Turkish and twenty-eight English decks, Disney, Harry Potter and Charmed names, cartoons, superheroes and supervillains, and Kemal Sunal films among them, song decks for the 2000s, 2010s and 2020s to hum, a hidden golden card worth three points, named players with turns, easier or child settings per player and a winner screen, a custom deck, offline install, three ways to play and team scoring, with a yellow illustrated look and a calico cat. Also: charades, alın oyunu, kelime tahmin, sessiz sinema, parti oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -303,7 +303,7 @@ const songs=()=>{const l=S.lang==='en'?'en':'tr',g=SARKILAR[l],d={},h={};
   for(const y of[2000,2010,2020]){const a=g[y].split('\n').map(x=>x.trim()).filter(Boolean),t=x=>x.replace(/^\* /,'');d[y]=a.map(t);h[y]=a.filter(x=>x[0]==='*').map(t)}
   d.all=Object.values(d).flat();h.all=Object.values(h).flat();
   return[2000,2010,2020,'all'].map(y=>({id:`sarki-${l}-${y}`,n:L().songs[y],full:L().songHead+': '+L().songs[y],c:SONG[y][0],i:SONG[y][1],m:'sarki',w:d[y],g:h[y]}))};
-const OWN=/cocuk|kids|anne|sunal|disney|super|icki|drinks|hp|cizgi|toon/; // karışık desteye girmeyenler
+const OWN=/cocuk|kids|anne|sunal|disney|super|icki|drinks|hp|charmed|cizgi|toon/; // karışık desteye girmeyenler
 const decks=(lev=S.level)=>{const o=ownWords(),en=S.lang==='en',D=(en?EN:DESTELER).map(d=>({...d,w:words(d,lev),g:W(d.zor||d.altin)}));return[...songs(),...(o.length>=5?[{id:'own',n:L().own,c:'#ffffff',k:1,i:'M10 46l3-12L36 11l9 9-23 23zM31 16l9 9',w:o}]:[]),...D,{...MIX,wide:(D.length+(o.length>=5))%2===0,id:en?'en-mix':MIX.id,n:L().mix,w:[...new Set(D.filter(d=>!OWN.test(d.id)).flatMap(d=>d.w))],g:D.filter(d=>!OWN.test(d.id)).flatMap(d=>d.g)}]};
 const show=id=>{for(const x of['home','ready','play','result','win'])$(x).hidden=x!==id;scrollTo(0,0);if(id==='home'&&newer)return location.reload();$('fresh').hidden=true};
 
