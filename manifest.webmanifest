@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Kafadan Gelme",
+  "short_name": "Kafadan",
+  "description": "Alnında kelime tahmin oyunu. From The Dome: a forehead word-guessing party game in Turkish and English.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc92b",
+  "theme_color": "#ffc92b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
