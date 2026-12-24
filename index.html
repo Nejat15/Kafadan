@@ -290,7 +290,7 @@ const L=()=>T[S.lang]||T.tr;
 
 /* kayıtlı durum */
 let S={lang:'tr',mode:'anlat',level:'hepsi',time:60,teams:0,gold:1,pl:[],laps:2,pts:[0,0],turn:0,used:{},seen:[],last:0,own:'',sound:1,tilt:0},deck=null,G=null,newK=0,newer=false;
-const load=d=>{if(d&&typeof d==='object')for(const k in S)if(typeof d[k]===typeof S[k])S[k]=d[k];S.seen=(Array.isArray(S.seen)?S.seen:[]).filter(x=>typeof x==='string');S.used=S.used&&!Array.isArray(S.used)?S.used:{};S.pl=(Array.isArray(S.pl)?S.pl:[]).filter(p=>p&&typeof p.n==='string').slice(0,12).map(p=>({n:p.n.slice(0,16),p:+p.p||0,t:+p.t||0,k:[1,2].includes(p.k)?p.k:0}))};
+const load=d=>{if(d&&typeof d==='object')for(const k in S)if(typeof d[k]===typeof S[k])S[k]=d[k];S.seen=(Array.isArray(S.seen)?S.seen:[]).filter(x=>typeof x==='string');S.used=S.used&&!Array.isArray(S.used)?S.used:{};S.pl=(Array.isArray(S.pl)?S.pl:[]).filter(p=>p&&typeof p.n==='string').slice(0,12).map(p=>({n:p.n.slice(0,16),p:+p.p||0,t:+p.t||0,j:+p.j||0,k:[1,2].includes(p.k)?p.k:0}))};
 try{load(JSON.parse(localStorage.getItem('kafadan')||'null'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kafadan',JSON.stringify(S))}catch(e){}};
 try{window.claude?.hot?.snapshot(()=>S)}catch(e){}
@@ -308,7 +308,10 @@ const decks=(lev=S.level)=>{const o=ownWords(),en=S.lang==='en',D=(en?EN:DESTELE
 const show=id=>{for(const x of['home','ready','play','result','win'])$(x).hidden=x!==id;scrollTo(0,0);if(id==='home'&&newer)return location.reload();$('fresh').hidden=true};
 
 /* oyuncular: sıra, en az oynayan ilk kişide */
-const cur=()=>S.pl.reduce((a,p)=>!a||p.t<a.t?p:a,null);
+// j: oyuncu kaçıncı turda katıldı. Sonradan gelen, o turda bekleyen herkesten sonra oynar; eksik turlarını en sonda tamamlar
+const at=p=>p.t+p.j;
+const cur=()=>{const w=S.pl.filter(p=>p.t<S.laps);return(w.length?w:S.pl).reduce((a,p)=>!a||at(p)<at(a)?p:a,null)};
+const join=(n,k)=>{if(over())fresh();const c=cur();S.pl.push({n,p:0,t:0,k,j:c?at(c):0})};
 const over=()=>S.pl.length>1&&S.pl.every(p=>p.t>=S.laps);
 /* oyuncunun seviyesi: 0 normal, 1 destekli, 2 çocuk */
 const GROWN=/Deadpool|Punisher|Harley Quinn|iç çamaşırı|Dansöz|Hangover|Champagne|Stag party|Hen party|Tipsy/; // çocuğa çıkmayacaklar
@@ -317,7 +320,7 @@ const turnSet=()=>{const k=S.teams===2?cur()?.k||0:0,all=decks(k?'kolay':S.level
   if(k&&d.m==='sarki'){const h=new Set(d.g);d.w=d.w.filter(w=>!h.has(w))}      // şarkıların kolayları: yıldızsız olanlar
   if(k===2){d.w=d.w.filter(w=>!GROWN.test(w));d.g=d.g?.filter(w=>!GROWN.test(w))}
   return{k,time:S.time,deck:d}};
-const fresh=()=>{S.seen=[];S.pl.forEach(p=>{p.p=0;p.t=0})};
+const fresh=()=>{S.seen=[];S.pl.forEach(p=>{p.p=0;p.t=0;p.j=0})};
 const stand=(el,top)=>{const a=[...S.pl].sort((x,y)=>y.p-x.p),m=Math.max(1,a[0]?.p||0);el.replaceChildren(...a.map(p=>{const li=document.createElement('li'),i=document.createElement('i'),n=document.createElement('span'),b=document.createElement('span');i.style.width=Math.max(0,p.p/m*100)+'%';n.textContent=p.n;b.textContent=p.p;if(top&&p.p===a[0].p)li.className='top';li.append(i,n,b);return li}))};
 
 /* ses */
@@ -361,7 +364,7 @@ const pick=(el,fn)=>$(el).addEventListener('click',e=>{const b=e.target.closest(
 pick('modes',v=>S.mode=v);pick('levels',v=>S.level=v);pick('times',v=>S.time=+v);pick('teams',v=>S.teams=+v);pick('laps',v=>S.laps=+v);pick('golds',v=>S.gold=+v);pick('kind',v=>newK=+v);
 $('add').onsubmit=e=>{e.preventDefault();const i=$('pname'),n=i.value.trim().replace(/\s+/g,' ').slice(0,16),low=x=>x.toLocaleLowerCase('tr');
   if(n){const m=S.pl.length>=12?L().full:S.pl.some(p=>low(p.n)===low(n))?L().dup:'';
-    if(!m){S.pl.push({n,p:0,t:0,k:newK});i.value='';newK=0}home();if(m)$('pMsg').textContent=m}
+    if(!m){join(n,newK);i.value='';newK=0}home();if(m)$('pMsg').textContent=m}
   i.focus()};
 $('snd').onclick=()=>{S.sound=S.sound?0:1;home();tone(660)};
 $('lang').onclick=()=>{S.lang=S.lang==='en'?'tr':'en';home()};
@@ -530,7 +533,7 @@ function win(){
   stand($('stand'),true);$('tie').hidden=one;show('win');
   [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',i*.13));buzz([80,60,80,60,200]);
 }
-$('tie').onclick=()=>{const m=Math.max(...S.pl.map(p=>p.p));S.pl.forEach(p=>{p.t=S.laps-(p.p===m?1:0)});save();ready()};
+$('tie').onclick=()=>{const m=Math.max(...S.pl.map(p=>p.p));S.pl.forEach(p=>{p.j=0;p.t=S.laps-(p.p===m?1:0)});save();ready()};
 $('replay').onclick=()=>{fresh();home();if(deck)ready();else show('home')};
 $('toHome').onclick=()=>{home();show('home')};
 
