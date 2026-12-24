@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kafadan Gelme</title>
-<meta name="claude:search" content="Kafadan Gelme, called From The Dome in English, is a Turkish party word-guessing game for phones. One player holds the phone to their forehead, friends give clues, and tilts or taps mark each word as correct or passed before time runs out. It switches between Turkish and English, with twenty-seven Turkish and twenty-four English decks, Disney, superheroes and supervillains, and Kemal Sunal films among them, song decks for the 2000s, 2010s and 2020s to hum, a hidden golden card worth three points, named players with turns, easier or child settings per player and a winner screen, a custom deck, offline install, three ways to play and team scoring, with a yellow illustrated look and a calico cat. Also: charades, alın oyunu, kelime tahmin, sessiz sinema, parti oyunu.">
+<meta name="claude:search" content="Kafadan Gelme, called From The Dome in English, is a Turkish party word-guessing game for phones. One player holds the phone to their forehead, friends give clues, and tilts or taps mark each word as correct or passed before time runs out. It switches between Turkish and English, with thirty Turkish and twenty-seven English decks, Disney, Harry Potter names, cartoons, superheroes and supervillains, and Kemal Sunal films among them, song decks for the 2000s, 2010s and 2020s to hum, a hidden golden card worth three points, named players with turns, easier or child settings per player and a winner screen, a custom deck, offline install, three ways to play and team scoring, with a yellow illustrated look and a calico cat. Also: charades, alın oyunu, kelime tahmin, sessiz sinema, parti oyunu.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -289,7 +289,7 @@ en:{...{"title": "From The Dome", "tag": "The word is on your forehead. Everyone
 const L=()=>T[S.lang]||T.tr;
 
 /* kayıtlı durum */
-let S={lang:'tr',mode:'anlat',level:'hepsi',time:60,teams:0,gold:1,pl:[],laps:2,pts:[0,0],turn:0,used:{},seen:[],last:0,own:'',sound:1,tilt:0},deck=null,G=null,newK=0,newer=false;
+let S={lang:'tr',mode:'anlat',level:'hepsi',time:60,teams:0,gold:1,pl:[],laps:2,pts:[0,0],turn:0,used:{},seen:[],last:0,prev:'',own:'',sound:1,tilt:0},deck=null,G=null,newK=0,newer=false;
 const load=d=>{if(d&&typeof d==='object')for(const k in S)if(typeof d[k]===typeof S[k])S[k]=d[k];S.seen=(Array.isArray(S.seen)?S.seen:[]).filter(x=>typeof x==='string');S.used=S.used&&!Array.isArray(S.used)?S.used:{};S.pl=(Array.isArray(S.pl)?S.pl:[]).filter(p=>p&&typeof p.n==='string').slice(0,12).map(p=>({n:p.n.slice(0,16),p:+p.p||0,t:+p.t||0,j:+p.j||0,k:[1,2].includes(p.k)?p.k:0}))};
 try{load(JSON.parse(localStorage.getItem('kafadan')||'null'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kafadan',JSON.stringify(S))}catch(e){}};
@@ -303,24 +303,28 @@ const songs=()=>{const l=S.lang==='en'?'en':'tr',g=SARKILAR[l],d={},h={};
   for(const y of[2000,2010,2020]){const a=g[y].split('\n').map(x=>x.trim()).filter(Boolean),t=x=>x.replace(/^\* /,'');d[y]=a.map(t);h[y]=a.filter(x=>x[0]==='*').map(t)}
   d.all=Object.values(d).flat();h.all=Object.values(h).flat();
   return[2000,2010,2020,'all'].map(y=>({id:`sarki-${l}-${y}`,n:L().songs[y],full:L().songHead+': '+L().songs[y],c:SONG[y][0],i:SONG[y][1],m:'sarki',w:d[y],g:h[y]}))};
-const OWN=/cocuk|kids|anne|sunal|disney|super|icki|drinks/; // karışık desteye girmeyenler
+const OWN=/cocuk|kids|anne|sunal|disney|super|icki|drinks|hp|cizgi|toon/; // karışık desteye girmeyenler
 const decks=(lev=S.level)=>{const o=ownWords(),en=S.lang==='en',D=(en?EN:DESTELER).map(d=>({...d,w:words(d,lev),g:W(d.zor||d.altin)}));return[...songs(),...(o.length>=5?[{id:'own',n:L().own,c:'#ffffff',k:1,i:'M10 46l3-12L36 11l9 9-23 23zM31 16l9 9',w:o}]:[]),...D,{...MIX,wide:(D.length+(o.length>=5))%2===0,id:en?'en-mix':MIX.id,n:L().mix,w:[...new Set(D.filter(d=>!OWN.test(d.id)).flatMap(d=>d.w))],g:D.filter(d=>!OWN.test(d.id)).flatMap(d=>d.g)}]};
 const show=id=>{for(const x of['home','ready','play','result','win'])$(x).hidden=x!==id;scrollTo(0,0);if(id==='home'&&newer)return location.reload();$('fresh').hidden=true};
 
 /* oyuncular: sıra, en az oynayan ilk kişide */
-// j: oyuncu kaçıncı turda katıldı. Sonradan gelen, o turda bekleyen herkesten sonra oynar; eksik turlarını en sonda tamamlar
+/* Sıra: herkes eşit sayıda tur oynar. j: sonradan gelenin kaçırdığı tur sayısı.
+   Yeni gelen önce o turda bekleyen herkesi bekler; kaçırdığı turlar sonra araya serpilir, böylece olabildiğince üst üste oynamaz. */
 const at=p=>p.t+p.j;
-const cur=()=>{const w=S.pl.filter(p=>p.t<S.laps);return(w.length?w:S.pl).reduce((a,p)=>!a||at(p)<at(a)?p:a,null)};
-const join=(n,k)=>{if(over())fresh();const c=cur();S.pl.push({n,p:0,t:0,k,j:c?at(c):0})};
+const base=()=>{const w=S.pl.filter(p=>p.t<S.laps);return(w.length?w:S.pl).reduce((a,p)=>!a||at(p)<at(a)?p:a,null)};
+const extra=()=>{const b=base();return b&&b.t<S.laps&&S.pl.find(p=>p!==b&&p.j>0&&p.t>0&&p.t<S.laps&&p.n!==S.prev)||null};
+const cur=()=>extra()||base();
+const played=n=>{const x=extra(),p=x||base();p.p+=n;p.t++;if(x)p.j--;S.prev=p.n;return p};
+const join=(n,k)=>{const b=base();S.pl.push({n,p:0,t:0,k,j:b?at(b):0})};
 const over=()=>S.pl.length>1&&S.pl.every(p=>p.t>=S.laps);
 /* oyuncunun seviyesi: 0 normal, 1 destekli, 2 çocuk */
-const GROWN=/Deadpool|Punisher|Harley Quinn|iç çamaşırı|Dansöz|Hangover|Champagne|Stag party|Hen party|Tipsy/; // çocuğa çıkmayacaklar
+const GROWN=/Rick and Morty|Family Guy|BoJack|Boondocks|Invincible|Arcane|Deadpool|Punisher|Harley Quinn|iç çamaşırı|Dansöz|Hangover|Champagne|Stag party|Hen party|Tipsy/; // çocuğa çıkmayacaklar
 const ADULT=/icki|drinks/; // çocuk oyuncu bu destelerde çocuk destesiyle oynar
 const turnSet=()=>{const k=S.teams===2?cur()?.k||0:0,all=decks(k?'kolay':S.level),d={...(all.find(x=>k===2&&ADULT.test(deck.id)?/cocuk|kids/.test(x.id):x.id===deck.id)||deck)};
   if(k&&d.m==='sarki'){const h=new Set(d.g);d.w=d.w.filter(w=>!h.has(w))}      // şarkıların kolayları: yıldızsız olanlar
   if(k===2){d.w=d.w.filter(w=>!GROWN.test(w));d.g=d.g?.filter(w=>!GROWN.test(w))}
   return{k,time:S.time,deck:d}};
-const fresh=()=>{S.seen=[];S.pl.forEach(p=>{p.p=0;p.t=0;p.j=0})};
+const fresh=()=>{S.seen=[];S.prev='';S.pl.forEach(p=>{p.p=0;p.t=0;p.j=0})};
 const stand=(el,top)=>{const a=[...S.pl].sort((x,y)=>y.p-x.p),m=Math.max(1,a[0]?.p||0);el.replaceChildren(...a.map(p=>{const li=document.createElement('li'),i=document.createElement('i'),n=document.createElement('span'),b=document.createElement('span');i.style.width=Math.max(0,p.p/m*100)+'%';n.textContent=p.n;b.textContent=p.p;if(top&&p.p===a[0].p)li.className='top';li.append(i,n,b);return li}))};
 
 /* ses */
@@ -499,7 +503,7 @@ function finish(){
   g.team=S.turn;tone(330,.25);tone(247,.5,'triangle',.22);buzz(300);
   const got=points(g.log);
   if(S.teams===1){S.pts[g.team]+=got;S.turn=1-S.turn}
-  if(S.teams===2){g.who=cur();g.who.p+=got;g.who.t++}
+  if(S.teams===2){g.who=played(got)}
   save();result();show('result');
 }
 $('yes').onclick=()=>{if(!live())mark(true)};
