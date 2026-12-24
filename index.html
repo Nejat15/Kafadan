@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kafadan Gelme</title>
+<meta name="claude:search" content="Kafadan Gelme, called From The Dome in English, is a Turkish party word-guessing game for phones. One player holds the phone to their forehead, friends give clues, and tilts or taps mark each word as correct or passed before time runs out. It switches between Turkish and English, with twenty-four Turkish and twenty-two English decks of 100 words, song decks for the 2000s, 2010s and 2020s to hum, a hidden golden card worth three points, named players with turns, easier or child settings per player and a winner screen, a custom deck, three ways to play and team scoring, with a yellow illustrated look and a calico cat. Also: charades, alın oyunu, kelime tahmin, sessiz sinema, parti oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc92b,#35113c);--far:light-dark(#ffd75f,#451a4d);--near:light-dark(#f7b200,#56235f);--ink:light-dark(#35113c,#fff3d6);--card:light-dark(#fffaf0,#4a1c53);--line:light-dark(#35113c,#ffc92b);--red:#e63a2e;--fur:light-dark(#35113c,#9a5aa6);--teal:#007d80}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:"Paytone One",Rubik,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;min-height:44px;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:920px;margin:auto;padding:0 max(16px,4vw)}
+.go{background:var(--red);color:#fff;font:400 22px/1 "Paytone One",Rubik,sans-serif;border-radius:16px;padding:18px 28px;box-shadow:0 5px 0 #9c1d18}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #9c1d18}
+.soft{border:2px solid var(--line);border-radius:14px;padding:10px 18px;background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="home">
+<style>
+.hero{position:relative;overflow:hidden;text-align:center;padding-top:14px}
+.hero h1{font-size:clamp(34px,10.6vw,76px);padding-inline:12px;text-wrap:balance}
+@media(max-width:460px){.hero h1{padding-top:44px}}
+.hero p{margin:6px auto 0;max-width:32ch;font-weight:500}
+.hero svg{display:block;width:100%;height:clamp(230px,40vh,340px);margin-top:4px;overflow:visible}
+.tools{position:absolute;top:10px;right:12px;display:flex;gap:6px;align-items:center;--claude-color:var(--ink);--claude-background:transparent}
+.tools button{width:44px;border-radius:50%}
+.lang{right:auto;left:12px}.lang button{width:auto;border:2px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--card)}
+.tools svg{width:24px;height:24px;margin:auto}
+.tail{animation:sway 3s ease-in-out infinite;transform-origin:262px 262px}
+@keyframes sway{50%{transform:rotate(9deg)}}
+</style>
+<header class="hero">
+<div class="tools lang"><button id="lang"></button></div>
+<div class="tools"><button id="snd" aria-label="Ses" aria-pressed="true"></button><claude-share></claude-share></div>
+<h1 data-t="title">Kafadan Gelme</h1>
+<p data-t="tag">Kelime alnında. Herkes biliyor, bir sen bilmiyorsun.</p>
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Alnındaki kartta kedi yazan, bundan habersiz bir kedi">
+<g fill="var(--far)"><path d="M-900 300V205h600l40-28 40 28v-30h60v-26l34-24 34 24v50h50v-40h54v-34l30-22 30 22v80h270v-62l36-26 36 26v-32h70v54l40-28 40 28h640v110z"/></g>
+<path d="M-900 300v-38h600q190-52 340-18t330-12 330 16h600v52z" fill="var(--near)"/>
+<g id="cat" stroke-linejoin="round" stroke-linecap="round">
+<path class="tail" d="M252 280q74 0 66-58-4-26 14-34" fill="none" stroke="var(--fur)" stroke-width="20"/>
+<path d="M132 300q-6-92 68-92t68 92z" fill="#fffdf7"/>
+<path d="M226 212q46 14 42 88h-34q12-44-8-88z" fill="#e2d3dd"/>
+<path d="M120 88l6-54q34 8 46 30h56q12-22 46-30l6 54q14 24 8 56-10 62-88 62t-88-62q-6-32 8-56z" fill="#fffdf7"/>
+<path d="M228 64q12-22 46-30l6 54q14 24 8 56-3 20-15 34-2-54-45-114z" fill="var(--fur)"/>
+<path d="M120 88l6-54q34 8 46 30-34 14-52 24z" fill="#e8862f"/>
+<path d="M133 48q16 6 24 17l-22 12zM267 48q-16 6-24 17l22 12z" fill="#f49a9a"/>
+<ellipse cx="164" cy="146" rx="17" ry="19" fill="#0fa3a3"/><ellipse cx="236" cy="146" rx="17" ry="19" fill="#ffc92b"/>
+<ellipse cx="164" cy="140" rx="7" ry="12" fill="#1d0722"/><ellipse cx="236" cy="140" rx="7" ry="12" fill="#1d0722"/>
+<circle cx="168" cy="134" r="4" fill="#fff"/><circle cx="240" cy="134" r="4" fill="#fff"/>
+<path d="M193 162h14l-7 8z" fill="#e63a2e"/><path d="M200 170q-2 11-13 9m13-9q2 11 13 9" fill="none" stroke="#7a4a80" stroke-width="3"/>
+<path d="M134 164l-34-5m34 14l-32 6M268 164l34-5m-34 14l32 6" stroke="#7a4a80" stroke-width="2.5"/>
+<path d="M146 207q54 24 108 0l3 13q-57 26-114 0z" fill="#e63a2e"/>
+<circle cx="200" cy="233" r="14" fill="#1747b8"/><circle cx="200" cy="233" r="8.5" fill="#fff"/><circle cx="200" cy="233" r="5.5" fill="#6fc4ee"/><circle cx="200" cy="233" r="2.6" fill="#111"/>
+<g transform="rotate(-4 200 92)"><rect x="131" y="67" width="142" height="58" rx="11" fill="#35113c" opacity=".25"/><rect x="129" y="61" width="142" height="58" rx="11" fill="#fff" stroke="#35113c" stroke-width="5"/><text x="200" y="103" text-anchor="middle" font-family="Paytone One,Rubik,sans-serif" font-size="36" fill="#e63a2e" id="catCard" data-t="card">kedi</text></g>
+<path d="M112 262q-22-86 14-150 8-12 20-7 12 6 7 19-22 62 8 118z" fill="#fffdf7"/><path d="M288 262q22-86-14-150-8-12-20-7-12 6-7 19 22 62-8 118z" fill="var(--fur)"/>
+<path d="M130 116l8 4m-4-10l9 4M270 116l-8 4m4-10l-9 4" stroke="#a07aa5" stroke-width="2.5"/>
+</g></svg>
+</header>
+
+<style>
+#home main{padding-bottom:48px;padding-top:22px}
+#home h2{font-size:26px;margin:26px 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 90px;border:2px solid var(--line);border-radius:14px;padding:10px 8px;background:var(--card)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#times button,#laps button{flex-basis:50px}
+.note{margin:8px 0 0;font-size:15px}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.decks button{position:relative;overflow:hidden;text-align:left;height:108px;border-radius:18px;padding:14px;color:#fff;background:var(--c);display:flex;flex-direction:column;justify-content:space-between;font:400 20px/1.1 "Paytone One",Rubik,sans-serif}
+.decks button:active{transform:scale(.97)}
+.decks svg{width:46px;height:46px;flex:none;align-self:flex-end;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.decks button[data-ink]{color:#35113c}
+.decks button.wide{grid-column:1/-1;font-size:24px}
+#set{margin-top:22px;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:4px 16px}
+#set[open]{padding-bottom:18px}
+#set .seg button{background:var(--bg)}#set .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#set .soft{background:var(--bg)}
+#setNow{font-weight:400;margin-left:10px}
+.rows{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:6px}
+.rows h3{font-size:18px;margin-bottom:8px}
+#score{display:flex;gap:10px;margin-top:10px;align-items:stretch}
+#score>div{flex:1;border-radius:14px;padding:10px 14px;color:#fff}
+#score .big{font-size:34px}
+#who{margin-top:12px;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:14px 16px 18px}
+#who h3{font-size:18px;margin:16px 0 8px}#who .soft,#who .seg button{background:var(--bg)}#who .seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#add label{font-weight:700}#add div{display:flex;gap:8px;margin-top:8px}
+#pname{flex:1;font:16px Rubik,sans-serif;height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}#pname:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#pl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+#pl li{display:flex;align-items:center;gap:10px;border-radius:12px;padding:2px 2px 2px 14px;background:var(--bg)}
+#pl li.now{background:var(--teal);color:#fff}
+#pl span{flex:1;font-weight:700;line-height:1.25;overflow-wrap:anywhere}#pl small{display:block;font-size:14px;font-weight:400}#pl b{font:400 22px "Paytone One",Rubik,sans-serif}
+#pl button{width:44px;padding:0}#pl .kind{width:auto;flex:none;font-size:14px;padding:0 10px;min-height:36px;margin:4px 0;border-radius:10px;border:2px solid currentColor}#pl .kind.on{background:var(--ink);color:var(--card);border-color:var(--ink)}#pl .now .kind.on{background:#fff;color:#00595b;border-color:#fff}#pl svg{width:18px;height:18px;display:block;margin:auto}
+textarea{width:100%;min-height:110px;font:16px/1.5 Rubik,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+summary{font-weight:700;min-height:44px;padding:10px 0;cursor:pointer}
+</style>
+<main>
+<h2 style="margin-top:0" data-t="how">Nasıl oynayalım?</h2>
+<div class="seg" id="modes"></div><p class="note" id="modeNote"></p>
+<h2 data-t="teams">Kim oynuyor?</h2>
+<div class="seg" id="teams"></div>
+<div id="score" hidden></div>
+<div id="who" hidden>
+<form id="add"><label for="pname" data-t="pLab">Oyuncu adı</label><div><input id="pname" maxlength="16" autocomplete="off" enterkeyhint="done"><button class="soft" data-t="pAdd">Ekle</button></div>
+<div class="seg" id="kind" role="group"></div></form>
+<p class="note" id="kindNote"></p>
+<p class="note" id="pMsg" role="status"></p>
+<ol id="pl"></ol>
+<h3 data-t="laps">Kişi başı tur</h3><div class="seg" id="laps"></div>
+</div>
+<button class="soft" id="reset" data-t="reset" style="margin-top:12px" hidden>Skoru sıfırla</button>
+<details id="set"><summary><span data-t="set">Ayarlar</span><span id="setNow"></span></summary><div class="rows">
+<section><h3 data-t="level">Zorluk</h3><div class="seg" id="levels"></div></section>
+<section><h3 data-t="time">Tur süresi</h3><div class="seg" id="times"></div></section>
+<section><h3 data-t="goldHead">Altın kart</h3><div class="seg" id="golds"></div><p class="note" data-t="goldNote"></p></section>
+<section id="tiltBox"><h3 data-t="tilt">Eğerek oyna</h3><button class="soft" id="tilt">Hareket sensörünü aç</button><p class="note" id="tiltNote">Açık değilken ekrana dokunarak oynanır.</p></section>
+</div></details>
+<h2 data-t="songHead">Şarkılar</h2>
+<div class="decks" id="songs"></div>
+<h2 data-t="pick">Deste seç</h2>
+<div class="decks" id="decks"></div>
+<details style="margin-top:18px"><summary data-t="ownHead">Kendi desteni yaz</summary><label for="own" data-t="ownLab">Her satıra bir kelime. En az 5 kelime olunca “Bizim deste” listede çıkar.</label><textarea id="own" placeholder="Dayımın arabası&#10;Lise müdürü&#10;Yazlıktaki komşu"></textarea><p class="note" data-t="ownNote">Bu tarayıcıda saklanır.</p></details>
+</main>
+</div>
+
+<div id="ready" hidden>
+<style>
+#ready,#result{min-height:100%;padding:20px 0 40px}
+#ready h2,#result h2{font-size:clamp(36px,10vw,52px);margin:14px 0 6px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:20px 0 26px;padding:0;list-style:none}
+.how li{background:var(--card);border-radius:18px;padding:16px}
+.how svg{display:block;width:100%;height:92px;margin-bottom:10px}
+@media(max-width:600px){.how li{display:flex;align-items:center;gap:14px;padding:12px}.how svg{width:110px;height:64px;flex:none;margin:0}}
+#rWho{font-size:26px;background:var(--teal);color:#fff;border-radius:16px;padding:14px 18px;margin:12px 0;overflow-wrap:anywhere}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.act .go{flex:1 1 220px}
+</style>
+<main>
+<button class="soft" id="back" data-t="back">Desteler</button>
+<h2 id="rName"></h2><p id="rWho" class="big" hidden></p><p id="rInfo" style="margin:0"></p>
+<ul class="how">
+<li><svg viewBox="0 0 200 92" aria-hidden="true"><circle cx="100" cy="66" r="34" fill="#e8a77c"/><path d="M66 62q0-36 34-36t34 36q-34-18-68 0z" fill="#35113c"/><rect x="64" y="26" width="72" height="32" rx="6" fill="#fff" stroke="#35113c" stroke-width="4"/><path d="M80 42h40" stroke="#e63a2e" stroke-width="6" stroke-linecap="round"/><path d="M90 74q10 9 20 0" fill="none" stroke="#35113c" stroke-width="3" stroke-linecap="round"/></svg><span data-t="hold">Telefonu yan tut ve alnına koy. Ekran arkadaşlarına baksın.</span></li>
+<li><svg viewBox="0 0 200 92" aria-hidden="true"><rect x="22" y="14" width="156" height="64" rx="10" fill="#35113c"/><path d="M32 20h68v52H32a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#007d80"/><path d="M100 20h68a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4h-68z" fill="#e63a2e"/><path d="M50 46l10 10 18-20M124 34l24 24m0-24l-24 24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="how2"></span></li>
+<li><svg viewBox="0 0 200 92" aria-hidden="true"><path d="M28 14h92q10 0 10 10v26q0 10-10 10H62L42 78V60H28q-10 0-10-10V24q0-10 10-10z" fill="#ffc92b" stroke="#35113c" stroke-width="4"/><circle cx="50" cy="37" r="5" fill="#35113c"/><circle cx="74" cy="37" r="5" fill="#35113c"/><circle cx="98" cy="37" r="5" fill="#35113c"/><circle cx="162" cy="50" r="22" fill="#e8a77c" stroke="#35113c" stroke-width="4"/></svg><span id="how3"></span></li>
+</ul>
+<div class="act"><button class="go" id="start" data-t="start">Başla</button></div>
+</main>
+</div>
+
+<div id="play" hidden>
+<style>
+#play{position:fixed;inset:0;z-index:9;background:#ffc92b;color:#35113c;overflow:hidden;user-select:none;-webkit-user-select:none}
+@media (orientation:portrait) and (pointer:coarse){#play{inset:auto;top:0;left:100%;width:100vh;height:100vw;width:100dvh;height:100dvw;transform-origin:0 0;transform:rotate(90deg)}}
+#play .half{position:absolute;top:0;bottom:0;width:50%;display:flex;align-items:flex-end;padding:16px 22px;font-weight:700;font-size:18px;border-radius:0}
+#yes{left:0;color:#00595b}#no{right:0;justify-content:flex-end;color:#a81d14}
+#word{position:absolute;inset:62px 28px 52px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;pointer-events:none}
+#word span{font-family:"Paytone One",Rubik,sans-serif;line-height:1.08;max-width:100%}
+#clock{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:400 34px/1 "Paytone One",Rubik,sans-serif;pointer-events:none;font-variant-numeric:tabular-nums}
+#bar{position:absolute;top:0;left:0;height:7px;width:100%;background:#35113c;transform-origin:0 0;pointer-events:none}
+#count{position:absolute;top:18px;left:22px;font-weight:700;font-size:18px;pointer-events:none}
+#quit{position:absolute;top:12px;right:14px;border:2px solid #35113c;border-radius:12px;padding:6px 16px}
+#play.ok{background:#007d80;color:#fff}#play.pass{background:#e63a2e;color:#fff}#play.wait{background:#35113c;color:#ffc92b}
+:is(#play.ok,#play.pass,#play.wait) :is(.half,#quit,#clock,#count,#bar){visibility:hidden}
+#play.wait #quit{visibility:visible;border-color:#ffc92b}
+#play.hurry #clock{color:#c3180d}
+#artist{flex:none;font-weight:500;line-height:1.2}#artist:empty{display:none}
+#gold{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);align-items:center;gap:10px;font-weight:700;font-size:20px;white-space:nowrap;pointer-events:none}
+#gold svg{width:26px;height:26px;fill:currentColor}
+#play.gold{background:#35113c;color:#ffd54a;box-shadow:inset 0 0 0 10px #ffc92b}
+#play.gold #gold{display:flex}#play.gold #yes{color:#8fe3d9}#play.gold #no{color:#ffb3a8}
+#play.gold #quit{border-color:#ffd54a}#play.gold #bar{height:10px;background:#e63a2e}#play.gold.hurry #clock{color:#ff9d8f}
+</style>
+<button class="half" id="yes" data-t="yes">Doğru</button><button class="half" id="no" data-t="no">Pas</button>
+<div id="bar"></div><div id="count"></div><div id="clock" role="timer"></div>
+<div id="gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7.500.6-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5L9 9z"/></svg><span data-t="goldTag"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7.500.6-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5L9 9z"/></svg></div>
+<div id="word" aria-live="assertive"><span></span><b id="artist"></b></div>
+<button id="quit" data-t="quit">Bitir</button>
+</div>
+
+<div id="result" hidden>
+<style>
+#tot{font-size:clamp(90px,28vw,150px)}
+.sum{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sum p{flex:1 1 180px;font-size:18px;margin:0}
+#list{list-style:none;margin:18px 0 26px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+#list button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border-radius:14px;padding:12px 16px;background:var(--teal);color:#fff;font-weight:700}
+#list button[aria-pressed=false]{background:var(--card);color:var(--ink);font-weight:500}
+#list .g{box-shadow:inset 0 0 0 3px #ffc92b;background:#35113c;color:#ffd54a}#list .g[aria-pressed=false]{background:var(--card);color:var(--ink)}
+#list small{font-size:14px;flex:none}
+</style>
+<main>
+<h2 id="resHead"></h2>
+<div class="sum"><div class="big" id="tot"></div><p id="resMsg"></p></div>
+<ol class="stand" id="mid" hidden></ol>
+<p class="note" id="fixNote" data-t="fix">Yanlış işaretlenen varsa üstüne dokunup düzelt.</p>
+<ul id="list"></ul>
+<div class="act"><button class="go" id="again" data-t="again">Sıradaki tur</button><button class="soft" id="other" data-t="other">Başka deste</button></div>
+</main>
+</div>
+
+<div id="win" hidden>
+<style>
+#win{min-height:100%;padding-bottom:40px;text-align:center;overflow:hidden}
+#win h2{font-size:clamp(38px,11vw,60px);padding-top:28px;overflow-wrap:anywhere}
+#win svg{display:block;margin-top:22px;width:100%;height:clamp(230px,40vh,340px);overflow:visible}
+#win main{padding-top:20px}
+.stand{list-style:none;margin:16px 0 24px;padding:0;display:grid;gap:8px;text-align:left}
+.stand li{position:relative;overflow:hidden;display:flex;justify-content:space-between;gap:12px;border-radius:14px;padding:12px 16px;background:var(--card);font-weight:700}
+.stand i{position:absolute;inset:0 auto 0 0;background:var(--near);opacity:.55}
+.stand span{position:relative;overflow-wrap:anywhere}
+.stand li.top{background:var(--teal);color:#fff}.stand li.top i{background:#00595b;opacity:1}
+</style>
+<h2 id="wHead"></h2><p id="wSub" style="margin:8px 16px 0;font-weight:500"></p>
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M-900 300v-38h600q190-52 340-18t330-12 330 16h600v52z" fill="var(--near)"/>
+<g id="conf"></g>
+<path d="M156 66l-12-52 32 20 24-30 24 30 32-20-12 52z" fill="#e63a2e" stroke="#35113c" stroke-width="5" stroke-linejoin="round"/><circle cx="144" cy="13" r="6" fill="#0fa3a3"/><circle cx="200" cy="4" r="7" fill="#1747b8"/><circle cx="256" cy="13" r="6" fill="#0fa3a3"/>
+<use href="#cat"/></svg>
+<main><ol class="stand" id="stand"></ol>
+<div class="act"><button class="go" id="tie" data-t="tie" hidden>Eşitliği boz</button><button class="go" id="replay" data-t="replay">Yeniden oyna</button><button class="soft" id="toHome" data-t="toHome">Ana ekran</button></div></main>
+</div>
+
+<script src="kelimeler.js"></script>
+<script src="words-en.js"></script>
+<script src="sarkilar.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const W=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const MIX={id:'karisik',n:'Karışık',c:'#fffaf0',k:1,i:'M6 16h8q8 0 14 12t14 12h8M44 34l6 6-6 6M6 40h8q5 0 9-6M33 22q4-6 9-6h8M44 10l6 6-6 6'};
+const TEAMC=['#c62419','#4c6a12'];
+/* metinler */
+const T={
+tr:{...{"title": "Kafadan Gelme", "tag": "Kelime alnında. Herkes biliyor, bir sen bilmiyorsun.", "how": "Nasıl oynayalım?", "pick": "Deste seç", "set": "Ayarlar", "level": "Zorluk", "time": "Tur süresi", "teams": "Kim oynuyor?", "pLab": "Oyuncu adı", "pAdd": "Ekle", "laps": "Kişi başı tur", "tie": "Eşitliği boz", "replay": "Yeniden oyna", "toHome": "Ana ekran", "tilt": "Eğerek oyna", "songHead": "Şarkılar", "goldHead": "Altın kart", "goldNote": "Her turda gizli bir kart 3 puan değerinde. Sadece ekrana bakanlar görür.", "goldTag": "Altın kart, 3 puan", "reset": "Skoru sıfırla", "ownHead": "Kendi desteni yaz", "ownLab": "Her satıra bir kelime. En az 5 kelime olunca “Bizim deste” listede çıkar.", "ownNote": "Bu tarayıcıda saklanır.", "ownPh": "Dayımın arabası\nLise müdürü\nYazlıktaki komşu", "back": "Desteler", "hold": "Telefonu yan tut ve alnına koy. Ekran arkadaşlarına baksın.", "start": "Başla", "yes": "Doğru", "no": "Pas", "quit": "Bitir", "fix": "Yanlış işaretlenen varsa üstüne dokunup düzelt.", "again": "Sıradaki tur", "other": "Başka deste", "sound": "Ses", "cat": "Alnındaki kartta kedi yazan, bundan habersiz bir kedi", "card": "kedi"},
+ modes:{anlat:['Anlat','Kelimenin kendisi hariç her şeyi söyleyebilirsiniz.'],sus:['Sessiz sinema','Konuşmak yok. Sadece el, kol ve mimik.'],tek:['Tek kelime','Her kelime için yalnızca bir kelimelik ipucu verin.'],sarki:['Mırıldan','Melodiyi mırıldanın, ıslıkla çalın ya da dans edin. Şarkının adını söylemek yok.']},songs:{2000:'2000’ler',2010:'2010’lar',2020:'2020’ler',all:'Hepsi'},
+ levels:[['kolay','Kolay'],['zor','Zor'],['hepsi','Hepsi']],teamOpt:[[0,'Serbest'],[1,'İki takım'],[2,'Oyuncular']],next:'Sıra: ',nextBtn:'Sıradaki: ',nextTeam:'Sıradaki tur',see:'Kazananı gör',kinds:['Normal','Destekli','Çocuk'],kindNote:['Herkesle aynı deste ve süre, ama her oyuncuya farklı kelimeler.','Aynı destenin kolay kelimeleri, herkesle aynı süre.','Çocuk destesinden kelimeler ve yarısı kadar ek süre.'],kindSet:(n,k)=>`${n}: ${k}, değiştir`,need:'Başlamak için en az 2 oyuncu ekle.',dup:'Bu isim zaten var.',full:'En fazla 12 oyuncu eklenebilir.',del:n=>n+' adlı oyuncuyu çıkar',done:(a,b)=>`${a}/${b} tur`,
+ won:n=>n+' kazandı!',draw:'Berabere!',wonSub:p=>`${p} puanla birinci.`,drawSub:(a,p)=>`${a}: ${p} puan.`,and:' ve ',team:['Narlar','Zeytinler'],turn:', sıra sizde',sec:'sn',own:'Bizim deste',mix:'Karışık',
+ tiltOn:'Hareket sensörünü aç',tiltOff:'Sensörü kapat',tilt0:'Açık değilken ekrana dokunarak oynanır.',tilt1:'Açık. Öne eğ: doğru. Arkaya eğ: pas.',tiltWait:'Sensör aranıyor…',tiltNo:'Bu cihazda ya da uygulamada sensör kullanılamıyor. Dokunarak oynayabilirsin.',
+ info:(t,m,n,k,s)=>`${k?`Sıra: ${k}. `:''}${t} saniye, ${m.toLocaleLowerCase('tr')}, ${n} ${s?'şarkı':'kelime'}.`,
+ tapHow:'Sağ elinle dokun: doğru. Sol elinle dokun: pas.',tiltHow:'Bildiysen telefonu öne eğ, geçmek için arkaya eğ. Sensör çalışmazsa dokun: ',
+ goldOpt:[[1,'Açık'],[0,'Kapalı']],goldHow:' Ekran koyulaşırsa altın karttır, 3 puan eder. Oyuncuya belli etmeyin.',goldYay:'Altın! +3',up:'Alnına koy',n:n=>n+' puan',yay:'Doğru!',over:'Süre doldu',late:'Süre bitti',msg:['Olur böyle turlar.','Isınma turu sayalım.','Güzel tur.','Bu kafa çalışıyor.'],
+ tot:(a,x,b,y,k)=>` Toplam: ${a} ${x}, ${b} ${y}. Sıradaki takım: ${k}.`},
+en:{...{"title": "From The Dome", "tag": "The word is on your forehead. Everyone knows it but you.", "how": "How do you want to play?", "pick": "Pick a deck", "set": "Settings", "level": "Difficulty", "time": "Round length", "teams": "Who’s playing?", "pLab": "Player’s name", "pAdd": "Add", "laps": "Turns each", "tie": "Play a tie-break", "replay": "Play again", "toHome": "Home", "tilt": "Tilt to play", "songHead": "Songs", "goldHead": "Golden card", "goldNote": "One hidden card each round is worth 3 points. Only the people watching the screen can see it.", "goldTag": "Golden card, 3 points", "reset": "Reset score", "ownHead": "Write your own deck", "ownLab": "One word per line. Once there are 5, “Our deck” shows up in the list.", "ownNote": "Saved in this browser.", "ownPh": "Uncle's old car\nOur head teacher\nThe neighbour upstairs", "back": "Decks", "hold": "Hold the phone sideways on your forehead, with the screen facing your friends.", "start": "Start", "yes": "Correct", "no": "Pass", "quit": "End", "fix": "Marked something wrong? Tap it to fix it.", "again": "Next round", "other": "Another deck", "sound": "Sound", "cat": "A cat holding a card that says cat on its forehead, unaware of it", "card": "cat"},
+ modes:{anlat:['Describe','Say anything except the word itself.'],sus:['Mime','No talking. Hands, arms and faces only.'],tek:['One word','Give a single one-word clue for each card.'],sarki:['Hum it','Hum it, whistle it or dance to it. Don’t say the title.']},songs:{2000:'2000s',2010:'2010s',2020:'2020s',all:'All songs'},
+ levels:[['kolay','Easy'],['zor','Hard'],['hepsi','All']],teamOpt:[[0,'Just play'],[1,'Two teams'],[2,'Players']],next:'Up now: ',nextBtn:'Next: ',nextTeam:'Next round',see:'See the winner',kinds:['Normal','Easier','Child'],kindNote:['Same deck and time as everyone else, but different words for each player.','Easy words from the same deck, same time as everyone else.','Words from the kids’ deck, plus half as much time again.'],kindSet:(n,k)=>`${n}: ${k}, change`,need:'Add at least 2 players to start.',dup:'That name is already in.',full:'You can add up to 12 players.',del:n=>'Remove '+n,done:(a,b)=>`${a}/${b} turns`,
+ won:n=>n+' wins!',draw:'It’s a draw!',wonSub:p=>`First place with ${p} ${p===1?'point':'points'}.`,drawSub:(a,p)=>`${a}: ${p} ${p===1?'point':'points'} each.`,and:' and ',team:['Pomegranates','Olives'],turn:', your turn',sec:'s',own:'Our deck',mix:'Mixed',
+ tiltOn:'Turn on motion sensor',tiltOff:'Turn off sensor',tilt0:'While it’s off, tap the screen to play.',tilt1:'On. Tilt forward: correct. Tilt back: pass.',tiltWait:'Looking for the sensor…',tiltNo:'The sensor isn’t available on this device or in this app. You can play by tapping.',
+ info:(t,m,n,k,s)=>`${k?`${k} to play. `:''}${t} seconds, ${m.toLowerCase()}, ${n} ${s?'songs':'words'}.`,
+ tapHow:'Tap with your right hand: correct. Left hand: pass.',tiltHow:'Tilt forward if you got it, back to pass. If the sensor stops, use taps: ',
+ goldOpt:[[1,'On'],[0,'Off']],goldHow:' If the screen turns dark, it’s the golden card, worth 3 points. Don’t let on.',goldYay:'Gold! +3',up:'On your forehead',n:n=>n+(n===1?' point':' points'),yay:'Correct!',over:'Time’s up',late:'Time’s up',msg:['It happens.','Call it a warm-up.','Nice round.','That head is working.'],
+ tot:(a,x,b,y,k)=>` Total: ${a} ${x}, ${b} ${y}. Next up: ${k}.`}
+};
+const L=()=>T[S.lang]||T.tr;
+
+/* kayıtlı durum */
+let S={lang:'tr',mode:'anlat',level:'hepsi',time:60,teams:0,gold:1,pl:[],laps:2,pts:[0,0],turn:0,used:{},seen:[],last:0,own:'',sound:1,tilt:0},deck=null,G=null,newK=0;
+const load=d=>{if(d&&typeof d==='object')for(const k in S)if(typeof d[k]===typeof S[k])S[k]=d[k];S.seen=(Array.isArray(S.seen)?S.seen:[]).filter(x=>typeof x==='string');S.used=S.used&&!Array.isArray(S.used)?S.used:{};S.pl=(Array.isArray(S.pl)?S.pl:[]).filter(p=>p&&typeof p.n==='string').slice(0,12).map(p=>({n:p.n.slice(0,16),p:+p.p||0,t:+p.t||0,k:[1,2].includes(p.k)?p.k:0}))};
+try{load(JSON.parse(localStorage.getItem('kafadan')||'null'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kafadan',JSON.stringify(S))}catch(e){}};
+try{window.claude?.hot?.snapshot(()=>S)}catch(e){}
+
+const ownWords=()=>[...new Set(S.own.split('\n').map(x=>x.trim().slice(0,60)).filter(Boolean))];
+const words=(d,l)=>!d.zor?W(d.kolay):l==='kolay'?W(d.kolay):l==='zor'?W(d.zor):[...W(d.kolay),...W(d.zor)];
+const EN=DECKS_EN.map(d=>{const t=DESTELER.find(x=>x.id===d.like)||MIX;return{c:t.c,i:t.i,k:t.k,...d,kolay:d.easy,zor:d.hard}});
+const SONG={2000:['#a3269b','M28 6a22 22 0 1 1 0 44 22 22 0 0 1 0-44zM28 21a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM28 12a16 16 0 0 1 14 9'],2010:['#0b6f8a','M10 36v-8a18 18 0 0 1 36 0v8M10 34h7v13h-7zM39 34h7v13h-7z'],2020:['#c62a3f','M9 24v8M18 16v24M28 8v40M38 16v24M47 24v8'],all:['#35113c','M20 42V12l24-5v29M20 42a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM44 36a6 6 0 1 1-12 0 6 6 0 0 1 12 0z']};
+const songs=()=>{const l=S.lang==='en'?'en':'tr',g=SARKILAR[l],ln=x=>x.split('\n').map(y=>y.trim()).filter(Boolean),d={2000:ln(g[2000]),2010:ln(g[2010]),2020:ln(g[2020])};d.all=Object.values(d).flat();
+  return[2000,2010,2020,'all'].map(y=>({id:`sarki-${l}-${y}`,n:L().songs[y],full:L().songHead+': '+L().songs[y],c:SONG[y][0],i:SONG[y][1],m:'sarki',w:d[y]}))};
+const decks=(lev=S.level)=>{const o=ownWords(),en=S.lang==='en',D=(en?EN:DESTELER).map(d=>({...d,w:words(d,lev)}));return[...songs(),...(o.length>=5?[{id:'own',n:L().own,c:'#ffffff',k:1,i:'M10 46l3-12L36 11l9 9-23 23zM31 16l9 9',w:o}]:[]),...D,{...MIX,wide:(D.length+(o.length>=5))%2===0,id:en?'en-mix':MIX.id,n:L().mix,w:[...new Set(D.filter(d=>!/cocuk|kids/.test(d.id)).flatMap(d=>d.w))]}]};
+const show=id=>{for(const x of['home','ready','play','result','win'])$(x).hidden=x!==id;scrollTo(0,0)};
+
+/* oyuncular: sıra, en az oynayan ilk kişide */
+const cur=()=>S.pl.reduce((a,p)=>!a||p.t<a.t?p:a,null);
+const over=()=>S.pl.length>1&&S.pl.every(p=>p.t>=S.laps);
+/* oyuncunun seviyesi: 0 normal, 1 destekli, 2 çocuk */
+const EXTRA=1.5;
+const turnSet=()=>{const k=S.teams===2?cur()?.k||0:0,all=decks(k===1?'kolay':S.level),d=all.find(x=>x.id===deck.id)||deck;
+  return{k,time:S.time*(k===2?EXTRA:1),deck:k===2?{...all.find(x=>/cocuk|kids/.test(x.id)),m:d.m===1?1:0}:d}};
+const fresh=()=>{S.seen=[];S.pl.forEach(p=>{p.p=0;p.t=0})};
+const stand=(el,top)=>{const a=[...S.pl].sort((x,y)=>y.p-x.p),m=Math.max(1,a[0]?.p||0);el.replaceChildren(...a.map(p=>{const li=document.createElement('li'),i=document.createElement('i'),n=document.createElement('span'),b=document.createElement('span');i.style.width=Math.max(0,p.p/m*100)+'%';n.textContent=p.n;b.textContent=p.p;if(top&&p.p===a[0].p)li.className='top';li.append(i,n,b);return li}))};
+
+/* ses */
+let ac;
+const tone=(f,d=.12,t='triangle',at=0)=>{if(!S.sound)return;try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.22,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+
+/* ana ekran */
+const seg=(el,list,cur)=>el.innerHTML=list.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('');
+function home(){
+  const t=L();
+  document.documentElement.lang=S.lang;document.title=t.title;
+  $('catCard').setAttribute('font-size',36);
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $('lang').textContent=S.lang==='en'?'Türkçe':'English';$('lang').lang=S.lang==='en'?'tr':'en';
+  $('own').placeholder=t.ownPh;$('snd').setAttribute('aria-label',t.sound);document.querySelector('.hero>svg').setAttribute('aria-label',t.cat);
+  $('setNow').textContent=[S.time+' '+t.sec,t.levels.find(x=>x[0]===S.level)?.[1]].join(', ');
+  tiltUI();
+  seg($('modes'),['anlat','sus','tek'].map(k=>[k,t.modes[k][0]]),S.mode);$('modeNote').textContent=t.modes[S.mode][1];
+  seg($('times'),[30,60,90,120].map(t=>[t,t+' '+L().sec]),S.time);
+  seg($('levels'),t.levels,S.level);
+  seg($('golds'),t.goldOpt,S.gold);
+  seg($('teams'),t.teamOpt,S.teams);
+  $('score').hidden=S.teams!==1;$('who').hidden=S.teams!==2;$('reset').hidden=!S.teams||(S.teams===2&&!S.pl.some(p=>p.t));
+  seg($('laps'),[1,2,3,5].map(n=>[n,n]),S.laps);
+  seg($('kind'),t.kinds.map((x,i)=>[i,x]),newK);$('kindNote').textContent=t.kindNote[newK];
+  const now=over()?null:cur();
+  $('pl').replaceChildren(...S.pl.map(p=>{const li=document.createElement('li'),n=document.createElement('span'),d=document.createElement('small'),b=document.createElement('b'),x=document.createElement('button'),k=document.createElement('button');
+    k.type='button';k.className='kind'+(p.k?' on':'');k.textContent=t.kinds[p.k||0];k.setAttribute('aria-label',t.kindSet(p.n,t.kinds[p.k||0]));k.onclick=()=>{p.k=((p.k||0)+1)%3;home()};
+    n.textContent=p.n;d.textContent=t.done(p.t,Math.max(S.laps,p.t));b.textContent=p.p;x.type='button';x.setAttribute('aria-label',t.del(p.n));x.innerHTML='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
+    x.onclick=()=>{S.pl=S.pl.filter(q=>q!==p);home()};if(p===now&&S.pl.length>1)li.className='now';n.append(d);li.append(n,k,b,x);return li}));
+  if(S.pl.length<2)$('pMsg').textContent=t.need;else if($('pMsg').textContent)$('pMsg').textContent='';
+  $('score').innerHTML=t.team.map((x,i)=>`<div style="background:${TEAMC[i]}">${x}${S.turn===i?t.turn:''}<div class="big">${+S.pts[i]||0}</div></div>`).join('');
+  const tile=d=>`<button data-d="${d.id}"${d.wide?' class="wide"':''} style="--c:${d.c}"${d.k?' data-ink':''}>${d.n}<svg viewBox="0 0 56 56" aria-hidden="true"><path d="${d.i}"/></svg></button>`,all=decks();
+  $('songs').innerHTML=all.filter(d=>d.m==='sarki').map(tile).join('');$('decks').innerHTML=all.filter(d=>d.m!=='sarki').map(tile).join('');
+  $('snd').setAttribute('aria-pressed',!!S.sound);
+  $('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="${S.sound?'M16.5 9q2.5 3 0 6M19 6.5q5 5.500 0 11':'M17 9.500l5 5m0-5l-5 5'}"/></svg>`;
+  save();
+}
+const pick=(el,fn)=>$(el).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){fn(b.dataset.v);home()}});
+pick('modes',v=>S.mode=v);pick('levels',v=>S.level=v);pick('times',v=>S.time=+v);pick('teams',v=>S.teams=+v);pick('laps',v=>S.laps=+v);pick('golds',v=>S.gold=+v);pick('kind',v=>newK=+v);
+$('add').onsubmit=e=>{e.preventDefault();const i=$('pname'),n=i.value.trim().replace(/\s+/g,' ').slice(0,16),low=x=>x.toLocaleLowerCase('tr');
+  if(n){const m=S.pl.length>=12?L().full:S.pl.some(p=>low(p.n)===low(n))?L().dup:'';
+    if(!m){S.pl.push({n,p:0,t:0,k:newK});i.value='';newK=0}home();if(m)$('pMsg').textContent=m}
+  i.focus()};
+$('snd').onclick=()=>{S.sound=S.sound?0:1;home();tone(660)};
+$('lang').onclick=()=>{S.lang=S.lang==='en'?'tr':'en';home()};
+$('reset').onclick=()=>{if(S.teams===2)fresh();else{S.pts=[0,0];S.turn=0;S.seen=[]}home()};
+$('own').value=S.own;
+$('own').oninput=e=>{S.own=e.target.value;home()};
+$('songs').onclick=$('decks').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(S.teams===2&&S.pl.length<2){$('pMsg').textContent=L().need;$('who').scrollIntoView({block:'center'});$('pname').focus({preventScroll:true});return}deck=decks().find(d=>d.id===b.dataset.d);if(S.teams===2&&over())return win();ready()};
+
+/* hareket sensörü */
+let armed=false,lastEv=0,listening=false;
+const live=()=>S.tilt&&performance.now()-lastEv<1000;
+function onTilt(e){
+  if(e.beta==null||e.gamma==null)return;
+  lastEv=performance.now();
+  const r=Math.PI/180,z=Math.cos(e.beta*r)*Math.cos(e.gamma*r); // 1: ekran tavana, -1: ekran yere
+  if(Math.abs(z)<.35)armed=true;
+  else if(armed&&Math.abs(z)>.62&&G?.on&&!G.lock){armed=false;mark(z<0)}
+}
+async function listen(){
+  const asks=[window.DeviceOrientationEvent,window.DeviceMotionEvent].filter(x=>x?.requestPermission).map(x=>x.requestPermission());
+  try{if(asks.length&&(await Promise.all(asks)).some(x=>x!=='granted'))return false}catch(e){return false}
+  if(!listening){addEventListener('deviceorientation',onTilt);listening=true}
+  await new Promise(r=>setTimeout(r,1000));
+  return performance.now()-lastEv<1100;
+}
+let tiltKey='';
+function tiltUI(k){tiltKey=k||tiltKey||(S.tilt?'tilt1':'tilt0');$('tilt').textContent=S.tilt?L().tiltOff:L().tiltOn;$('tiltNote').textContent=L()[tiltKey]}
+$('tilt').onclick=async()=>{
+  if(S.tilt){S.tilt=0;save();tiltUI('tilt0');return}
+  tiltUI('tiltWait');
+  let ok=await listen();
+  if(!ok){
+    try{
+      const p=await Promise.race([window.claude?.use?.('permissions'),new Promise(r=>setTimeout(r,5000,null))]);
+      if(p&&await p.state('motion')!=='unavailable'){
+        S.tilt=1;save();
+        await p.request(['motion']);
+        ok=await listen();
+      }
+    }catch(e){}
+  }
+  S.tilt=ok?1:0;save();
+  tiltUI(ok?'tilt1':'tiltNo');
+};
+
+/* hazırlık */
+function ready(){
+  const t=L(),set=turnSet(),dk=set.deck,mode=dk.m==='sarki'?'sarki':dk.m?'sus':S.mode;
+  $('rName').textContent=dk.full||dk.n;
+  $('rInfo').textContent=t.info(set.time,t.modes[mode][0],dk.w.length,S.teams===1?t.team[S.turn]:'',mode==='sarki');
+  $('rWho').hidden=S.teams!==2;if(S.teams===2)$('rWho').textContent=t.next+cur().n+(set.k?` (${t.kinds[set.k]})`:'');
+  $('how2').textContent=(S.tilt?t.tiltHow:'')+t.tapHow;
+  $('how3').textContent=t.modes[mode][1]+(S.gold?t.goldHow:'');
+  show('ready');
+}
+$('back').onclick=$('other').onclick=()=>{home();show('home')};
+
+/* oyun */
+const val=x=>x.g?3:1,points=l=>l.reduce((a,x)=>a+(x.ok?val(x):0),0);
+const span=$('word').firstElementChild;
+let last='';
+function put(x){
+  last=x;const[t,by='']=x.split(' / '); // şarkı kartı: ad / sanatçı
+  span.textContent=t;$('artist').textContent=by;$('artist').style.fontSize=Math.max(18,Math.min(34,$('word').clientWidth/24))+'px';
+  const b=$('word'),H=b.clientHeight-(by?$('artist').offsetHeight+14:0),longest=Math.max(...t.split(' ').map(x=>x.length));
+  let s=Math.min(150,H*.72,b.clientWidth/(longest*.56));
+  for(span.style.fontSize=s+'px';s>20&&(span.offsetHeight>H||span.scrollWidth>b.clientWidth||span.offsetWidth>b.clientWidth);)span.style.fontSize=(s*=.92)+'px';
+}
+addEventListener('resize',()=>{if(G&&!$('play').hidden)put(last)});
+/* Herkes ekranı gördüğü için bir kelime aynı oyunda ikinci kez çıkmaz (oyuncu ya da deste değişse de).
+   S.seen: bu oyunda görülenler, S.used: önceki oyunlarda çıkanlar */
+const low=x=>x.toLocaleLowerCase('tr');
+function draw(){
+  const id=G.deck.id,seen=new Set(S.seen),used=new Set(S.used[id]||[]),open=l=>l.filter(w=>!seen.has(low(w)));
+  let l=open(G.deck.w).filter(w=>!used.has(w));
+  if(!l.length){S.used[id]=[];l=open(G.deck.w)}
+  if(!l.length)l=open(decks('hepsi').find(d=>d.id===id)?.w||[]); // kolay ya da zor yarısı bitti: destenin kalanı
+  if(!l.length&&G.deck.m==='sarki')l=open(songs()[3].w);          // şarkılar bitti: öbür yılların şarkıları
+  else if(!l.length)l=open(decks('kolay').at(-1).w);                  // deste bitti: karışık destenin kolay kelimeleri
+  if(!l.length){S.seen=[];l=G.deck.w}
+  const w=l[Math.floor(Math.random()*l.length)];
+  (S.used[id]??=[]).push(w);S.seen.push(low(w));return w;
+}
+const cls=c=>$('play').className=c;
+let wake;
+async function start(){
+  if(S.tilt)listen();
+  if(S.teams!==2&&Date.now()-S.last>108e5)S.seen=[]; // serbest oyunda 3 saat ara: yeni gece
+  S.last=Date.now();
+  tone(440,.05);
+  const g=G={on:false,lock:true,log:[],...turnSet(),sec:-1};g.left=g.time;g.n=0;g.goldAt=S.gold?2+Math.floor(Math.random()*Math.max(2,Math.round(g.time/15))):0;
+  show('play');cls('wait');
+  try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
+  for(const t of[L().up,'3','2','1']){if(G!==g)return;put(t);if(t.length<2)tone(520);await new Promise(r=>setTimeout(r,t.length<2?850:1500))}
+  if(G!==g)return;
+  tone(880,.3);cls('');g.on=true;g.lock=false;armed=false;g.at=performance.now();
+  $('count').textContent=L().n(0);next();requestAnimationFrame(tick);
+}
+function next(){G.gold=++G.n===G.goldAt;$('play').classList.toggle('gold',G.gold);G.word=draw();put(G.word)}
+function tick(n){
+  if(!G?.on)return;
+  const g=G;
+  g.left-=Math.min(.5,Math.max(0,(n-g.at)/1000));g.at=n; // sekme arkaya giderse süre durur
+  const s=Math.max(0,Math.ceil(g.left));
+  if(s!==g.sec){g.sec=s;$('clock').textContent=s;$('play').classList.toggle('hurry',s<=10);if(s<=5&&s)tone(760,.07,'square')}
+  $('bar').style.transform=`scaleX(${Math.max(0,g.left/g.time)})`;
+  if(g.left<=0)return finish();
+  requestAnimationFrame(tick);
+}
+function mark(ok){
+  const g=G;if(!g?.on||g.lock)return;
+  g.lock=true;g.log.push({w:g.word,ok,g:g.gold});const au=ok&&g.gold;
+  cls(ok?'ok':'pass');put(au?L().goldYay:ok?L().yay:L().no);buzz(ok?60:[30,40,30]);
+  if(au)[784,988,1175,1568].forEach((f,i)=>tone(f,.2,'triangle',i*.08));else if(ok){tone(660);tone(990,.18,'triangle',.09)}else tone(210,.2);
+  $('count').textContent=L().n(points(g.log));
+  setTimeout(()=>{if(G!==g||!g.on)return;cls('');$('play').classList.toggle('hurry',g.sec<=10);next();g.lock=false},650);
+}
+function finish(){
+  const g=G;g.on=false;try{wake?.release()}catch(e){}
+  if(!g.lock&&g.word)g.log.push({w:g.word,ok:false,late:1,g:g.gold});
+  g.team=S.turn;tone(330,.25);tone(247,.5,'triangle',.22);buzz(300);
+  const got=points(g.log);
+  if(S.teams===1){S.pts[g.team]+=got;S.turn=1-S.turn}
+  if(S.teams===2){g.who=cur();g.who.p+=got;g.who.t++}
+  save();result();show('result');
+}
+$('yes').onclick=()=>{if(!live())mark(true)};
+$('no').onclick=()=>{if(!live())mark(false)};
+$('quit').onclick=()=>{if(G?.on)finish();else{G=null;home();show('home')}};
+$('start').onclick=start;$('again').onclick=()=>G?.who&&over()?win():ready();
+addEventListener('keydown',e=>{if($('play').hidden||e.repeat)return;if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();mark(true)}if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();mark(false)}});
+
+/* sonuç */
+function result(){
+  const n=points(G.log),t=L();
+  $('resHead').textContent=S.teams===1?t.team[G.team]:G.who?G.who.n:t.over;
+  $('tot').textContent=n;
+  $('resMsg').textContent=t.msg[n===0?0:n<5?1:n<10?2:3]+(S.teams===1?t.tot(t.team[0],S.pts[0],t.team[1],S.pts[1],t.team[S.turn]):'');
+  $('fixNote').hidden=!G.log.length;
+  $('mid').hidden=!G.who;if(G.who)stand($('mid'));
+  $('again').textContent=!G.who?t.nextTeam:over()?t.see:t.nextBtn+cur().n;$('other').hidden=!!G.who&&over();
+  $('list').replaceChildren(...G.log.map(x=>{
+    const li=document.createElement('li'),b=document.createElement('button'),a=document.createElement('span'),s=document.createElement('small');
+    a.textContent=x.w.replace(' / ',' – ');s.textContent=(x.ok?t.yes+(x.g?' +3':''):x.late?t.late:t.no)+(x.g&&!x.ok?' ('+t.goldHead+')':'');if(x.g)b.className='g';b.append(a,s);b.setAttribute('aria-pressed',x.ok);
+    b.onclick=()=>{x.ok=!x.ok;const v=x.ok?val(x):-val(x);if(G.who)G.who.p+=v;else if(S.teams===1)S.pts[G.team]+=v;save();result()};
+    li.append(b);return li}));
+}
+/* kazanan */
+function win(){
+  const t=L(),m=Math.max(...S.pl.map(p=>p.p)),w=S.pl.filter(p=>p.p===m),one=w.length===1,names=w.map(p=>p.n),c=$('catCard');
+  $('wHead').textContent=one?t.won(names[0]):t.draw;
+  $('wSub').textContent=one?t.wonSub(m):t.drawSub(names.slice(0,-1).join(', ')+t.and+names.at(-1),m);
+  c.textContent=one?names[0]:'=';c.setAttribute('font-size',one?Math.min(36,215/names[0].length):46);
+  $('conf').innerHTML=Array.from({length:34},(_,i)=>`<rect x="${(i*137)%760-180}" y="${(i*83)%230}" width="9" height="15" rx="2" transform="rotate(${i*47%180} ${(i*137)%760-176} ${(i*83)%230+7})" fill="${['#e63a2e','#007d80','#1747b8','#fffdf7','#d9437a'][i%5]}"/>`).join('');
+  stand($('stand'),true);$('tie').hidden=one;show('win');
+  [523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',i*.13));buzz([80,60,80,60,200]);
+}
+$('tie').onclick=()=>{const m=Math.max(...S.pl.map(p=>p.p));S.pl.forEach(p=>{p.t=S.laps-(p.p===m?1:0)});save();ready()};
+$('replay').onclick=()=>{fresh();home();if(deck)ready();else show('home')};
+$('toHome').onclick=()=>{home();show('home')};
+
+home();
+const boot=window.claude?.hot;if(boot?.ready)boot.ready(d=>{load(d);$('own').value=S.own;tiltKey='';home()});
+}
+</script>
+</body>
+</html>
