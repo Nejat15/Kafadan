@@ -318,7 +318,7 @@ const played=n=>{const x=extra(),p=x||base();p.p+=n;p.t++;if(x)p.j--;S.prev=p.n;
 const join=(n,k)=>{const b=base();S.pl.push({n,p:0,t:0,k,j:b?at(b):0})};
 const over=()=>S.pl.length>1&&S.pl.every(p=>p.t>=S.laps);
 /* oyuncunun seviyesi: 0 normal, 1 destekli, 2 çocuk */
-const GROWN=/Rick and Morty|Family Guy|BoJack|Boondocks|Invincible|Arcane|Deadpool|Punisher|Harley Quinn|iç çamaşırı|Dansöz|Hangover|Champagne|Stag party|Hen party|Tipsy/; // çocuğa çıkmayacaklar
+const GROWN=/Rick and Morty|Family Guy|BoJack|Boondocks|Invincible|Arcane|Deadpool|Punisher|Harley Quinn|iç çamaşırı|Dansöz|Hangover|Champagne|Stag party|Hen party|Tipsy|^(Tabut|Mezarlık|Kan emmek|Şeytan|Lanet|Tahta kazık|Gümüş kurşun|Hortlak|Azrail|Başsız süvari|Ruh çağırmak|Mezardan çıkmak|Coffin|Graveyard|Drinking blood|Devil|Curse|Wooden stake|Silver bullet|Ghoul|Grim Reaper|Headless Horseman|Holding a séance|Rising from the grave)$/; // çocuğa çıkmayacaklar
 const ADULT=/icki|drinks/; // çocuk oyuncu bu destelerde çocuk destesiyle oynar
 const turnSet=()=>{const k=S.teams===2?cur()?.k||0:0,all=decks(k?'kolay':S.level),d={...(all.find(x=>k===2&&ADULT.test(deck.id)?/cocuk|kids/.test(x.id):x.id===deck.id)||deck)};
   if(k&&d.m==='sarki'){const h=new Set(d.g);d.w=d.w.filter(w=>!h.has(w))}      // şarkıların kolayları: yıldızsız olanlar
