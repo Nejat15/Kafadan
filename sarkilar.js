@@ -1,42 +1,43 @@
 /* Şarkı desteleri / Song decks
    Her satır bir kart: Şarkı adı / Sanatçı      One card per line: Title / Artist
+   Başında * olanlar daha zor: altın kart onlardan çıkar. / * marks the harder ones, used for the golden card.
    Türkçe ayarda tr, English ayarında en kullanılır. */
 const SARKILAR={tr:{2000:`
 Kuzu Kuzu / Tarkan
 Hüp / Tarkan
 Dudu / Tarkan
 Gülümse Kaderine / Tarkan
-Arada Bir / Tarkan
+* Arada Bir / Tarkan
 Pare Pare / Tarkan
 Everyway That I Can / Sertab Erener
-Aşk Ölmez, Biz Ölürüz / Sertab Erener
+* Aşk Ölmez, Biz Ölürüz / Sertab Erener
 Cambaz / mor ve ötesi
 Bir Derdim Var / mor ve ötesi
 Deli / mor ve ötesi
 Senden Daha Güzel / Duman
 Her Şeyi Yak / Duman
-Aman Aman / Duman
+* Aman Aman / Duman
 Seni Kendime Sakladım / Duman
 Bir Kadın Çizeceksin / maNga
 Cevapsız Sorular / maNga
-Dursun Zaman / maNga
+* Dursun Zaman / maNga
 Düm Tek Tek / Hadise
 Shake It Up Şekerim / Kenan Doğulu
 Çakkıdı / Kenan Doğulu
-Süper Star / Sibel Tüzün
-For Real / Athena
+* Süper Star / Sibel Tüzün
+* For Real / Athena
 Of Of / Gülşen
 Yurtta Aşk Cihanda Aşk / Gülşen
 Paramparça / Teoman
 Gönülçelen / Teoman
-Renkli Rüyalar Oteli / Teoman
+* Renkli Rüyalar Oteli / Teoman
 Kupa Kızı ve Sinek Valesi / Teoman
 Afili Yalnızlık / Emre Aydın
 Belki Bir Gün Özlersin / Emre Aydın
-Can Kırıkları / Şebnem Ferah
-Mayın Tarlası / Şebnem Ferah
+* Can Kırıkları / Şebnem Ferah
+* Mayın Tarlası / Şebnem Ferah
 Bütün Kızlar Toplandık / Nil Karaibrahimgil
-Pırlanta / Nil Karaibrahimgil
+* Pırlanta / Nil Karaibrahimgil
 Sen Yoluna Ben Yoluma / Hande Yener
 Kırmızı / Hande Yener
 Romeo / Hande Yener
@@ -48,9 +49,9 @@ Püf / Murat Boz
 Zalim / Yalın
 İnşallah / Sıla
 Neyim Var Ki / Ceza, Sagopa Kajmer
-Rapstar / Ceza
+* Rapstar / Ceza
 Hele Bi Gel / Pinhani
-Elalem / Gripin
+* Elalem / Gripin
 Depresyondayım / Göksel`,2010:`
 Öp / Tarkan
 Adımı Kalbine Yaz / Tarkan
@@ -66,42 +67,42 @@ Yalnız Çiçek / Aleyna Tilki
 Bangır Bangır / Gülşen
 Yatcaz Kalkcaz Ordayım / Gülşen
 İltimas / Gülşen
-Hayat Öpücüğü / Murat Boz
+* Hayat Öpücüğü / Murat Boz
 Janti / Murat Boz
-Adını Bilen Yazsın / Murat Boz
+* Adını Bilen Yazsın / Murat Boz
 Süperman / Hadise
 Nerdesin Aşkım / Hadise
 Miş Miş / Simge
 Yankı / Simge
 Aşkın Olayım / Simge
 Kalbimin Tek Sahibine / İrem Derici
-Dantel / İrem Derici
+* Dantel / İrem Derici
 Çok Çok / Edis
 Dudak / Edis
 Öyle Kolaysa / Mabel Matiz
 Evli, Mutlu, Çocuklu / Demet Akalın
-Türkan / Demet Akalın
+* Türkan / Demet Akalın
 Acısa da Öldürmez / Sıla
 Yabancı / Sıla
-Afitap / Sıla
+* Afitap / Sıla
 We Could Be the Same / maNga
-Love Me Back / Can Bonomo
-Geceler / Ezhel
+* Love Me Back / Can Bonomo
+* Geceler / Ezhel
 AYA / Murda, Ezhel
 Derdim Olsun / Reynmen
 Leila / Reynmen
 Mekanın Sahibi / Norm Ender
-Susamam / Şanışer ve diğerleri
+* Susamam / Şanışer ve diğerleri
 Eteği Belinde / Manuş Baba
-Es / Mustafa Ceceli
-İstersen / Buray
+* Es / Mustafa Ceceli
+* İstersen / Buray
 Adeyyo / Ece Seçkin
 Bağdat / Ayla Çelik
 Günah Benim / Eypio, Burak King
 Okyanus / Derya Uluğ
-Saçlar / Kalben
+* Saçlar / Kalben
 Ben Yoruldum Hayat / Mümin Sarıkaya
-Boş Gemiler / Yüzyüzeyken Konuşuruz`,2020:`
+* Boş Gemiler / Yüzyüzeyken Konuşuruz`,2020:`
 Bi' Tek Ben Anlarım / KÖFN
 Yakışıklı / KÖFN, Simge, Salman Tin
 Bi Sonraki Hayatımda Gel / Ezhel, Murda
@@ -113,18 +114,18 @@ Isabelle / Sefo
 Affettim / Sefo
 Krvn / UZI
 Arasan Da / UZI
-Paparazzi / UZI
-Makina / UZI
-Caney / UZI
+* Paparazzi / UZI
+* Makina / UZI
+* Caney / UZI
 İmdat / cakal
 Suçlarımdan Biri / Güneş
 Dua / Güneş, UZI
-NKBİ / Güneş
-Ölebilirim / Bedo, Patron
+* NKBİ / Güneş
+* Ölebilirim / Bedo, Patron
 Kendime Sardım / Oğuzhan Koç
 Uslanmıyor Bu / Zeynep Bastık
-Marlon Brando / Zeynep Bastık
-Ara / Zeynep Bastık
+* Marlon Brando / Zeynep Bastık
+* Ara / Zeynep Bastık
 Lan / Zeynep Bastık
 Antidepresan / Mabel Matiz, Mert Demir
 Karakol / Mabel Matiz
@@ -138,9 +139,9 @@ Küle Dönmüşsün / Semicenk, Doğu Swag
 Sevecek Sandım / Semicenk
 Canın Sağ Olsun / Semicenk, Rast
 Sen Kaldın / Semicenk
-Gözlerinden Gözlerine / Semicenk
+* Gözlerinden Gözlerine / Semicenk
 Cıstak / Era7capone, Batuflex, Narco
-Dale Don Dale / ElMusto
+* Dale Don Dale / ElMusto
 Sezen Aksu / Lvbel C5
 Doğuştan Beri Haklıyım / Lvbel C5
 Sevmeyi Denemedin / BLOK3
@@ -148,9 +149,9 @@ Vur / BLOK3
 Napıyosun Mesela? / BLOK3
 Keşke / BLOK3, Ati242
 Sana Güvenmiyorum / Dedublüman, Aleyna Tilki
-Retrograde / Aleyna Tilki
-Renklensin / Reynmen
-Zamansızdık / manifest
+* Retrograde / Aleyna Tilki
+* Renklensin / Reynmen
+* Zamansızdık / manifest
 Ali Cabbar / Emir Can İğrek`},
 en:{2000:`
 Oops!... I Did It Again / Britney Spears
@@ -168,22 +169,22 @@ Hey Ya! / OutKast
 Whenever, Wherever / Shakira
 Hips Don't Lie / Shakira
 Lose Yourself / Eminem
-Stan / Eminem, Dido
+* Stan / Eminem, Dido
 In da Club / 50 Cent
 Yeah! / Usher
-Dilemma / Nelly, Kelly Rowland
+* Dilemma / Nelly, Kelly Rowland
 Mr. Brightside / The Killers
 Seven Nation Army / The White Stripes
 Yellow / Coldplay
-Fix You / Coldplay
+* Fix You / Coldplay
 Viva la Vida / Coldplay
-Where Is the Love? / Black Eyed Peas
+* Where Is the Love? / Black Eyed Peas
 I Gotta Feeling / Black Eyed Peas
-Cry Me a River / Justin Timberlake
+* Cry Me a River / Justin Timberlake
 SexyBack / Justin Timberlake
 Rehab / Amy Winehouse
 Back to Black / Amy Winehouse
-Crazy / Gnarls Barkley
+* Crazy / Gnarls Barkley
 In the End / Linkin Park
 Numb / Linkin Park
 Bring Me to Life / Evanescence
@@ -195,20 +196,20 @@ Hot n Cold / Katy Perry
 Love Story / Taylor Swift
 You Belong with Me / Taylor Swift
 Complicated / Avril Lavigne
-Hung Up / Madonna
-Bleeding Love / Leona Lewis
+* Hung Up / Madonna
+* Bleeding Love / Leona Lewis
 I'm Yours / Jason Mraz
-Chasing Cars / Snow Patrol
-Use Somebody / Kings of Leon
-How You Remind Me / Nickelback
-Feel Good Inc. / Gorillaz
+* Chasing Cars / Snow Patrol
+* Use Somebody / Kings of Leon
+* How You Remind Me / Nickelback
+* Feel Good Inc. / Gorillaz
 Stronger / Kanye West`,2010:`
 Rolling in the Deep / Adele
 Someone Like You / Adele
 Hello / Adele
 Uptown Funk / Mark Ronson, Bruno Mars
 Just the Way You Are / Bruno Mars
-Grenade / Bruno Mars
+* Grenade / Bruno Mars
 Shape of You / Ed Sheeran
 Thinking Out Loud / Ed Sheeran
 Perfect / Ed Sheeran
@@ -223,63 +224,63 @@ Royals / Lorde
 Wrecking Ball / Miley Cyrus
 Party Rock Anthem / LMFAO
 Moves like Jagger / Maroon 5, Christina Aguilera
-Sugar / Maroon 5
+* Sugar / Maroon 5
 Somebody That I Used to Know / Gotye, Kimbra
 What Makes You Beautiful / One Direction
-Story of My Life / One Direction
+* Story of My Life / One Direction
 Wake Me Up / Avicii
 Counting Stars / OneRepublic
 Radioactive / Imagine Dragons
 Believer / Imagine Dragons
 Chandelier / Sia
-Titanium / David Guetta, Sia
+* Titanium / David Guetta, Sia
 Diamonds / Rihanna
 We Found Love / Rihanna, Calvin Harris
 All of Me / John Legend
-Take Me to Church / Hozier
-Stay with Me / Sam Smith
+* Take Me to Church / Hozier
+* Stay with Me / Sam Smith
 Baby / Justin Bieber
 Sorry / Justin Bieber
-Hotline Bling / Drake
-Can't Feel My Face / The Weeknd
+* Hotline Bling / Drake
+* Can't Feel My Face / The Weeknd
 Old Town Road / Lil Nas X
 Bad Guy / Billie Eilish
-Thank U, Next / Ariana Grande
+* Thank U, Next / Ariana Grande
 Havana / Camila Cabello
-New Rules / Dua Lipa
+* New Rules / Dua Lipa
 Closer / The Chainsmokers, Halsey
-Stressed Out / Twenty One Pilots
+* Stressed Out / Twenty One Pilots
 Shallow / Lady Gaga, Bradley Cooper
 Someone You Loved / Lewis Capaldi
 Dance Monkey / Tones and I
-Born This Way / Lady Gaga`,2020:`
+* Born This Way / Lady Gaga`,2020:`
 Save Your Tears / The Weeknd
 Levitating / Dua Lipa
-Houdini / Dua Lipa
+* Houdini / Dua Lipa
 Dance the Night / Dua Lipa
 As It Was / Harry Styles
 Drivers License / Olivia Rodrigo
 Good 4 U / Olivia Rodrigo
 Vampire / Olivia Rodrigo
 Cardigan / Taylor Swift
-Willow / Taylor Swift
+* Willow / Taylor Swift
 Anti-Hero / Taylor Swift
-Fortnight / Taylor Swift, Post Malone
+* Fortnight / Taylor Swift, Post Malone
 Flowers / Miley Cyrus
 Easy on Me / Adele
 Bad Habits / Ed Sheeran
-Shivers / Ed Sheeran
+* Shivers / Ed Sheeran
 Heat Waves / Glass Animals
 Stay / The Kid LAROI, Justin Bieber
 Peaches / Justin Bieber
-Montero / Lil Nas X
-Industry Baby / Lil Nas X, Jack Harlow
+* Montero / Lil Nas X
+* Industry Baby / Lil Nas X, Jack Harlow
 Dynamite / BTS
 Butter / BTS
 About Damn Time / Lizzo
 Unholy / Sam Smith, Kim Petras
 I'm Good (Blue) / David Guetta, Bebe Rexha
-Break My Soul / Beyoncé
+* Break My Soul / Beyoncé
 Texas Hold 'Em / Beyoncé
 Rain on Me / Lady Gaga, Ariana Grande
 Abracadabra / Lady Gaga
@@ -288,18 +289,18 @@ APT. / ROSÉ, Bruno Mars
 Espresso / Sabrina Carpenter
 Please Please Please / Sabrina Carpenter
 Birds of a Feather / Billie Eilish
-Therefore I Am / Billie Eilish
+* Therefore I Am / Billie Eilish
 What Was I Made For? / Billie Eilish
 Beautiful Things / Benson Boone
 Too Sweet / Hozier
-Lose Control / Teddy Swims
+* Lose Control / Teddy Swims
 A Bar Song (Tipsy) / Shaboozey
 Not Like Us / Kendrick Lamar
 Good Luck, Babe! / Chappell Roan
-Stick Season / Noah Kahan
+* Stick Season / Noah Kahan
 Paint the Town Red / Doja Cat
-Kill Bill / SZA
+* Kill Bill / SZA
 Calm Down / Rema
 Ordinary / Alex Warren
 Cold Heart / Elton John, Dua Lipa
-Messy / Lola Young`}};
+* Messy / Lola Young`}};
