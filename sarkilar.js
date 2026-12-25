@@ -52,7 +52,27 @@ Neyim Var Ki / Ceza, Sagopa Kajmer
 * Rapstar / Ceza
 Hele Bi Gel / Pinhani
 * Elalem / Gripin
-Depresyondayım / Göksel`,2010:`
+Depresyondayım / Göksel
+Ay / Tarkan
+Verme / Tarkan
+Vay Anam Vay / Tarkan
+* Bu Akşam / Duman
+* Sil Baştan / Şebnem Ferah
+Yalanın Batsın / Hande Yener
+Acele Etme / Hande Yener
+Kelepçe / Hande Yener
+Uçurum / Murat Boz
+Para Yok / Murat Boz
+Küçücüğüm / Yalın
+* Yerli Plaka / Ceza
+Allah Belanı Versin / İsmail YK
+Bas Gaza / İsmail YK
+Muamma / Atiye
+Olmaz Oğlan / Hepsi
+Vitrin / Ajda Pekkan
+* Keskin Bıçak / Sezen Aksu
+* Yıldızların Altında / Kargo
+Seviyorum Sevmiyorum / Nil Karaibrahimgil`,2010:`
 Öp / Tarkan
 Adımı Kalbine Yaz / Tarkan
 Yolla / Tarkan
@@ -102,7 +122,27 @@ Günah Benim / Eypio, Burak King
 Okyanus / Derya Uluğ
 * Saçlar / Kalben
 Ben Yoruldum Hayat / Mümin Sarıkaya
-* Boş Gemiler / Yüzyüzeyken Konuşuruz`,2020:`
+* Boş Gemiler / Yüzyüzeyken Konuşuruz
+Cuppa / Tarkan
+* Hop De / İskender Paydaş, Tarkan
+Sevdanın Son Vuruşu / Tarkan
+Durma Yağmur Durma / Gripin
+Öpücem / Simge
+Farkımız Var / Hadise
+Prenses / Hadise
+Sıfır Tolerans / Hadise
+Zorun Ne Sevgilim / İrem Derici
+* Benim Ol / Edis
+Sözde Ayrılık / Gülşen
+Bir İhtimal Biliyorum / Gülşen
+Geri Dönüş Olsa / Murat Boz
+Özledim / Murat Boz
+* Gel / Mabel Matiz
+Naber / Hande Yener
+* Bodrum / Hande Yener
+Hoşuna mı Gidiyor / Ece Seçkin
+Bulutlara Esir Olduk / Oğuzhan Koç
+* İçimdeki Duman / İlyas Yalçıntaş`,2020:`
 Bi' Tek Ben Anlarım / KÖFN
 Yakışıklı / KÖFN, Simge, Salman Tin
 Bi Sonraki Hayatımda Gel / Ezhel, Murda
@@ -152,7 +192,27 @@ Sana Güvenmiyorum / Dedublüman, Aleyna Tilki
 * Retrograde / Aleyna Tilki
 * Renklensin / Reynmen
 * Zamansızdık / manifest
-Ali Cabbar / Emir Can İğrek`},
+Ali Cabbar / Emir Can İğrek
+Coş Dalgalan / Hadise
+Küçük Bir Yol / Hadise
+Hay Hay / Hadise
+* Feryat / Hadise
+Ara Beni / Hadise
+Nasır / Melike Şahin
+Diva Yorgun / Melike Şahin
+Canın Beni Çekti / Melike Şahin
+* Durma Yürüsene / Melike Şahin
+Kusura Bakma / BLOK3
+Git / BLOK3
+Sebebi Yar / BLOK3
+* Habibi / BLOK3
+HAVHAVHAV / Lvbel C5
+Çooook Pardon / Lvbel C5
+Çıkmaz Bir Sokakta / Semicenk
+Hileli / manifest, Ajda Pekkan
+Amatör / manifest
+* Snap / manifest
+* Bana Ne Bu Sevdalardan / Ezhel`},
 en:{2000:`
 Oops!... I Did It Again / Britney Spears
 Toxic / Britney Spears
@@ -203,7 +263,27 @@ I'm Yours / Jason Mraz
 * Use Somebody / Kings of Leon
 * How You Remind Me / Nickelback
 * Feel Good Inc. / Gorillaz
-Stronger / Kanye West`,2010:`
+Stronger / Kanye West
+Hot in Herre / Nelly
+Gold Digger / Kanye West
+* Clocks / Coldplay
+* The Scientist / Coldplay
+I Kissed a Girl / Katy Perry
+Sk8er Boi / Avril Lavigne
+Hollaback Girl / Gwen Stefani
+Big Girls Don't Cry / Fergie
+Low / Flo Rida
+Irreplaceable / Beyoncé
+Disturbia / Rihanna
+Take Me Out / Franz Ferdinand
+Welcome to the Black Parade / My Chemical Romance
+Since U Been Gone / Kelly Clarkson
+A Thousand Miles / Vanessa Carlton
+Paparazzi / Lady Gaga
+Party in the U.S.A. / Miley Cyrus
+* Fireflies / Owl City
+* Valerie / Mark Ronson, Amy Winehouse
+* Murder on the Dancefloor / Sophie Ellis-Bextor`,2010:`
 Rolling in the Deep / Adele
 Someone Like You / Adele
 Hello / Adele
@@ -253,7 +333,27 @@ Closer / The Chainsmokers, Halsey
 Shallow / Lady Gaga, Bradley Cooper
 Someone You Loved / Lewis Capaldi
 Dance Monkey / Tones and I
-* Born This Way / Lady Gaga`,2020:`
+* Born This Way / Lady Gaga
+Dark Horse / Katy Perry
+Thunder / Imagine Dragons
+Set Fire to the Rain / Adele
+Skyfall / Adele
+Locked Out of Heaven / Bruno Mars
+* Treasure / Bruno Mars
+Cheap Thrills / Sia
+Love Yourself / Justin Bieber
+Timber / Pitbull, Kesha
+* God's Plan / Drake
+Señorita / Shawn Mendes, Camila Cabello
+7 Rings / Ariana Grande
+Look What You Made Me Do / Taylor Swift
+Pumped Up Kicks / Foster the People
+* Ho Hey / The Lumineers
+Let Her Go / Passenger
+Starships / Nicki Minaj
+All About That Bass / Meghan Trainor
+* Attention / Charlie Puth
+* Riptide / Vance Joy`,2020:`
 Save Your Tears / The Weeknd
 Levitating / Dua Lipa
 * Houdini / Dua Lipa
@@ -303,4 +403,24 @@ Paint the Town Red / Doja Cat
 Calm Down / Rema
 Ordinary / Alex Warren
 Cold Heart / Elton John, Dua Lipa
-* Messy / Lola Young`}};
+* Messy / Lola Young
+Golden / HUNTR/X
+Manchild / Sabrina Carpenter
+Physical / Dua Lipa
+* Training Season / Dua Lipa
+Karma / Taylor Swift
+The Fate of Ophelia / Taylor Swift
+* Lavender Haze / Taylor Swift
+Deja Vu / Olivia Rodrigo
+* Traitor / Olivia Rodrigo
+Happier Than Ever / Billie Eilish
+Wildflower / Billie Eilish
+Woman / Doja Cat
+Luther / Kendrick Lamar, SZA
+Snooze / SZA
+* Cuff It / Beyoncé
+* Late Night Talking / Harry Styles
+We Can't Be Friends / Ariana Grande
+Pink Pony Club / Chappell Roan
+Hot to Go! / Chappell Roan
+That's So True / Gracie Abrams`}};
