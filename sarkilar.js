@@ -205,9 +205,9 @@ Canın Beni Çekti / Melike Şahin
 Kusura Bakma / BLOK3
 Git / BLOK3
 Sebebi Yar / BLOK3
-* Habibi / BLOK3
+* Habibi / BLOK3, Stefflon Don
 HAVHAVHAV / Lvbel C5
-Çooook Pardon / Lvbel C5
+Çooook Pardon / Lvbel C5, AKDO
 Çıkmaz Bir Sokakta / Semicenk
 Hileli / manifest, Ajda Pekkan
 Amatör / manifest
