@@ -155,7 +155,7 @@ summary{font-weight:700;min-height:44px;padding:10px 0;cursor:pointer}
 <h2 data-t="songHead">Şarkılar</h2>
 <div class="seg" id="genres" role="group" style="margin-bottom:12px"></div>
 <div class="decks" id="songs"></div>
-<h2 data-t="pick">Deste seç</h2>
+<h2 data-t="pick" id="pickH">Deste seç</h2><p class="note" id="redoMsg" role="status" style="margin:-4px 0 12px" hidden></p>
 <div class="decks" id="decks"></div>
 <details style="margin-top:18px"><summary data-t="ownHead">Kendi desteni yaz</summary><label for="own" data-t="ownLab">Her satıra bir kelime. En az 5 kelime olunca “Bizim deste” listede çıkar.</label><textarea id="own" placeholder="Dayımın arabası&#10;Lise müdürü&#10;Yazlıktaki komşu"></textarea><p class="note" data-t="ownNote">Bu tarayıcıda saklanır.</p></details>
 <button class="soft" id="edOpen" data-t="edOpen" style="margin-top:14px">Kartları düzenle</button>
@@ -199,10 +199,10 @@ summary{font-weight:700;min-height:44px;padding:10px 0;cursor:pointer}
 #clock{position:absolute;top:12px;left:50%;transform:translateX(-50%);font:400 34px/1 "Paytone One",Rubik,sans-serif;pointer-events:none;font-variant-numeric:tabular-nums}
 #bar{position:absolute;top:0;left:0;height:7px;width:100%;background:#35113c;transform-origin:0 0;pointer-events:none}
 #count{position:absolute;top:18px;left:22px;font-weight:700;font-size:18px;pointer-events:none}
-#quit{position:absolute;top:12px;right:14px;border:2px solid #35113c;border-radius:12px;padding:6px 16px}
+#ctl{position:absolute;top:12px;right:14px;display:flex;gap:8px}#ctl button{border:2px solid #35113c;border-radius:12px;padding:6px min(16px,2.6vmax);font-size:min(16px,3.2vmax);white-space:nowrap}#ctl .sure{background:#a81d14;border-color:#a81d14;color:#fff}
 #play.ok{background:#007d80;color:#fff}#play.pass{background:#e63a2e;color:#fff}#play.wait{background:#35113c;color:#ffc92b}
-:is(#play.ok,#play.pass,#play.wait) :is(.half,#quit,#clock,#count,#bar){visibility:hidden}
-#play.wait #quit{visibility:visible;border-color:#ffc92b}
+:is(#play.ok,#play.pass,#play.wait) :is(.half,#ctl,#clock,#count,#bar){visibility:hidden}
+#play.wait #ctl{visibility:visible}#play.wait #ctl button{border-color:#ffc92b}
 #play.hurry #clock{color:#c3180d}
 #artist{flex:none;font-weight:500;line-height:1.2}#artist:empty{display:none}
 #gold{display:none;position:absolute;left:50%;bottom:14px;transform:translateX(-50%);align-items:center;gap:10px;font-weight:700;font-size:20px;white-space:nowrap;pointer-events:none}
@@ -210,13 +210,13 @@ summary{font-weight:700;min-height:44px;padding:10px 0;cursor:pointer}
 #play .half{font-size:min(18px,3.4vmax)}#gold{font-size:min(20px,3.4vmax)}
 #play.gold{background:#35113c;color:#ffd54a;box-shadow:inset 0 0 0 10px #ffc92b}
 #play.gold #gold{display:flex}#play.gold #yes{color:#8fe3d9}#play.gold #no{color:#ffb3a8}
-#play.gold #quit{border-color:#ffd54a}#play.gold #bar{height:10px;background:#e63a2e}#play.gold.hurry #clock{color:#ff9d8f}
+#play.gold #ctl button:not(.sure){border-color:#ffd54a}#play.gold #bar{height:10px;background:#e63a2e}#play.gold.hurry #clock{color:#ff9d8f}
 </style>
 <button class="half" id="yes" data-t="yes">Doğru</button><button class="half" id="no" data-t="no">Pas</button>
 <div id="bar"></div><div id="count"></div><div id="clock" role="timer"></div>
 <div id="gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7.500.6-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5L9 9z"/></svg><span data-t="goldTag"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7.500.6-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5L9 9z"/></svg></div>
 <div id="word" aria-live="assertive"><span></span><b id="artist"></b></div>
-<button id="quit" data-t="quit">Bitir</button>
+<div id="ctl"><button id="redo" data-t="redo">Sıfırla</button><button id="quit" data-t="quit">Bitir</button></div>
 </div>
 
 <div id="result" hidden>
@@ -299,18 +299,18 @@ const MIX={id:'karisik',n:'Karışık',c:'#fffaf0',k:1,i:'M6 16h8q8 0 14 12t14 1
 const TEAMC=['#c62419','#4c6a12','#5b2a86','#a8480b','#1b4fa0','#6e4a20']; // en fazla 6 takım
 /* metinler */
 const T={
-tr:{...{"title": "Kafadan Gelme", "tag": "Kelime alnında. Herkes biliyor, bir sen bilmiyorsun.", "how": "Nasıl oynayalım?", "pick": "Deste seç", "set": "Ayarlar", "level": "Zorluk", "time": "Tur süresi", "teams": "Kim oynuyor?", "pLab": "Oyuncu adı", "pAdd": "Ekle", "laps": "Kişi başı tur", "nt": "Kaç takım?", "tl": "Takım başı tur", "tie": "Eşitliği boz", "replay": "Yeniden oyna", "toHome": "Ana ekran", "edOpen": "Kartları düzenle", "edNote": "Beğenmediğin karta dokun, oyunda bir daha çıkmaz. Geri getirmek için yeniden dokun. Yalnızca bu tarayıcıda geçerlidir.", "edDeck": "Deste", "edFind": "Kart ara", "edOut": "Çıkarılan kartlar", "edCopy": "Listeyi kopyala", "edBack": "Hepsini geri getir", "tilt": "Eğerek oyna", "getHead": "Telefona indir", "getBtn": "İndir", "newVer": "Yeni sürüm hazır.", "newBtn": "Yenile", "songHead": "Şarkılar", "goldHead": "Altın kart", "goldNote": "Her turda gizli bir zor kelime 3 puan değerinde. Kolay oynarken bile altın kart zordur.", "goldTag": "Altın kart, 3 puan", "reset": "Skoru sıfırla", "ownHead": "Kendi desteni yaz", "ownLab": "Her satıra bir kelime. En az 5 kelime olunca “Bizim deste” listede çıkar.", "ownNote": "Bu tarayıcıda saklanır.", "ownPh": "Dayımın arabası\nLise müdürü\nYazlıktaki komşu", "back": "Desteler", "hold": "Telefonu yan tut ve alnına koy. Ekran arkadaşlarına baksın.", "start": "Başla", "yes": "Doğru", "no": "Pas", "quit": "Bitir", "fix": "Yanlış işaretlenen varsa üstüne dokunup düzelt.", "again": "Sıradaki tur", "other": "Başka deste", "sound": "Ses", "cat": "Alnındaki kartta kedi yazan, bundan habersiz bir kedi", "card": "kedi"},
+tr:{...{"title": "Kafadan Gelme", "tag": "Kelime alnında. Herkes biliyor, bir sen bilmiyorsun.", "how": "Nasıl oynayalım?", "pick": "Deste seç", "set": "Ayarlar", "level": "Zorluk", "time": "Tur süresi", "teams": "Kim oynuyor?", "pLab": "Oyuncu adı", "pAdd": "Ekle", "laps": "Kişi başı tur", "nt": "Kaç takım?", "tl": "Takım başı tur", "tie": "Eşitliği boz", "replay": "Yeniden oyna", "toHome": "Ana ekran", "edOpen": "Kartları düzenle", "edNote": "Beğenmediğin karta dokun, oyunda bir daha çıkmaz. Geri getirmek için yeniden dokun. Yalnızca bu tarayıcıda geçerlidir.", "edDeck": "Deste", "edFind": "Kart ara", "edOut": "Çıkarılan kartlar", "edCopy": "Listeyi kopyala", "edBack": "Hepsini geri getir", "tilt": "Eğerek oyna", "getHead": "Telefona indir", "getBtn": "İndir", "newVer": "Yeni sürüm hazır.", "newBtn": "Yenile", "songHead": "Şarkılar", "goldHead": "Altın kart", "goldNote": "Her turda gizli bir zor kelime 3 puan değerinde. Kolay oynarken bile altın kart zordur.", "goldTag": "Altın kart, 3 puan", "reset": "Skoru sıfırla", "ownHead": "Kendi desteni yaz", "ownLab": "Her satıra bir kelime. En az 5 kelime olunca “Bizim deste” listede çıkar.", "ownNote": "Bu tarayıcıda saklanır.", "ownPh": "Dayımın arabası\nLise müdürü\nYazlıktaki komşu", "back": "Desteler", "hold": "Telefonu yan tut ve alnına koy. Ekran arkadaşlarına baksın.", "start": "Başla", "yes": "Doğru", "no": "Pas", "quit": "Bitir", "redo": "Sıfırla", "fix": "Yanlış işaretlenen varsa üstüne dokunup düzelt.", "again": "Sıradaki tur", "other": "Başka deste", "sound": "Ses", "cat": "Alnındaki kartta kedi yazan, bundan habersiz bir kedi", "card": "kedi"},
  modes:{anlat:['Anlat','Kelimenin kendisi hariç her şeyi söyleyebilirsiniz.'],sus:['Sessiz sinema','Konuşmak yok. Sadece el, kol ve mimik.'],tek:['Tek kelime','Her kelime için yalnızca bir kelimelik ipucu verin.'],sarki:['Mırıldan','Melodiyi mırıldanın, ıslıkla çalın ya da dans edin. Şarkının adını söylemek yok.']},songs:{1990:'1990’lar',2000:'2000’ler',2010:'2010’lar',2020:'2020’ler',all:'Hepsi',x:'Arabesk'},gen:{all:'Hepsi',pop:'Pop',rap:'Rap',arabesk:'Arabesk'},genLab:'Müzik türü',genAll:g=>g+', bütün yıllar',
  levels:[['kolay','Kolay'],['zor','Zor'],['hepsi','Hepsi']],teamOpt:[[0,'Serbest'],[1,'Takımlar'],[2,'Oyuncular']],next:'Sıra: ',nextBtn:'Sıradaki: ',nextTeam:'Sıradaki tur',see:'Kazananı gör',kinds:['Normal','Destekli','Çocuk'],kindNote:['Herkesle aynı deste ve süre, ama her oyuncuya farklı kelimeler.','Aynı destenin kolay kelimeleri, herkesle aynı süre.','Seçilen destenin kolay kelimeleri. Çocuğa uygun olmayanlar çıkmaz; İçkiler yerine basit çocuk kelimeleri gelir.'],kindSet:(n,k)=>`${n}: ${k}, değiştir`,need:'Başlamak için en az 2 oyuncu ekle.',dup:'Bu isim zaten var.',full:'En fazla 12 oyuncu eklenebilir.',del:n=>n+' adlı oyuncuyu çıkar',done:(a,b)=>`${a}/${b} tur`,
- noLim:'Sınırsız',edCount:(a,b)=>`${a} karttan ${b} tanesi çıkarıldı.`,edNone:'Bu aramaya uyan kart yok.',edDone:'Kopyalandı',edSure:'Emin misin? Yeniden dokun',won:n=>n+' kazandı!',draw:'Berabere!',wonSub:p=>`${p} puanla birinci.`,drawSub:(a,p)=>`${a}: ${p} puan.`,and:' ve ',team:['Narlar','Zeytinler','İncirler','Portakallar','Yaban mersinleri','Fındıklar'],turn:'Sıra sizde',sec:'sn',own:'Bizim deste',mix:'Karışık',
+ redoSure:'Emin misin?',redoMsg:'O tur sayılmadı, sıra değişmedi. Başka bir deste seç.',noLim:'Sınırsız',edCount:(a,b)=>`${a} karttan ${b} tanesi çıkarıldı.`,edNone:'Bu aramaya uyan kart yok.',edDone:'Kopyalandı',edSure:'Emin misin? Yeniden dokun',won:n=>n+' kazandı!',draw:'Berabere!',wonSub:p=>`${p} puanla birinci.`,drawSub:(a,p)=>`${a}: ${p} puan.`,and:' ve ',team:['Narlar','Zeytinler','İncirler','Portakallar','Yaban mersinleri','Fındıklar'],turn:'Sıra sizde',sec:'sn',own:'Bizim deste',mix:'Karışık',
  tiltOn:'Hareket sensörünü aç',tiltOff:'Sensörü kapat',tilt0:'Açık değilken ekrana dokunarak oynanır.',tilt1:'Açık. Öne eğ: doğru. Arkaya eğ: pas.',tiltWait:'Sensör aranıyor…',tiltNo:'Bu cihazda ya da uygulamada sensör kullanılamıyor. Dokunarak oynayabilirsin.',
  info:(t,m,n,s)=>`${t} saniye, ${m.toLocaleLowerCase('tr')}, ${n} ${s?'şarkı':'kelime'}.`,
  tapHow:'Sağ elinle dokun: doğru. Sol elinle dokun: pas.',tiltHow:'Bildiysen telefonu öne eğ, geçmek için arkaya eğ. Sensör çalışmazsa dokun: ',
  getOff:'İnternet olmadan da oyna. Güncellemeler kendiliğinden gelir.',getOk:'İnternetsiz oynamaya hazır. Ana ekranına da ekleyebilirsin.',getIos:'Safari’de Paylaş simgesine dokun, “Ana Ekrana Ekle”yi seç. Sonra simgeden bir kez internet varken aç.',getAny:'Tarayıcının menüsünü aç, “Uygulamayı yükle” ya da “Ana ekrana ekle”yi seç.',goldOpt:[[1,'Açık'],[0,'Kapalı']],goldHow:' Ekran koyulaşırsa altın karttır, 3 puan eder. Oyuncuya belli etmeyin.',goldYay:'Altın! +3',up:'Alnına koy',n:n=>n+' puan',yay:'Doğru!',over:'Süre doldu',late:'Süre bitti',msg:['Olur böyle turlar.','Isınma turu sayalım.','Güzel tur.','Bu kafa çalışıyor.']},
-en:{...{"title": "From The Dome", "tag": "The word is on your forehead. Everyone knows it but you.", "how": "How do you want to play?", "pick": "Pick a deck", "set": "Settings", "level": "Difficulty", "time": "Round length", "teams": "Who’s playing?", "pLab": "Player’s name", "pAdd": "Add", "laps": "Turns each", "nt": "How many teams?", "tl": "Turns per team", "tie": "Play a tie-break", "replay": "Play again", "toHome": "Home", "edOpen": "Edit cards", "edNote": "Tap a card you don’t like and it won’t come up again. Tap it again to bring it back. This only applies in this browser.", "edDeck": "Deck", "edFind": "Find a card", "edOut": "Removed cards", "edCopy": "Copy the list", "edBack": "Bring them all back", "tilt": "Tilt to play", "getHead": "Get it on your phone", "getBtn": "Download", "newVer": "A new version is ready.", "newBtn": "Refresh", "songHead": "Songs", "goldHead": "Golden card", "goldNote": "One hidden hard word each round is worth 3 points. The golden card is hard even when you play on Easy.", "goldTag": "Golden card, 3 points", "reset": "Reset score", "ownHead": "Write your own deck", "ownLab": "One word per line. Once there are 5, “Our deck” shows up in the list.", "ownNote": "Saved in this browser.", "ownPh": "Uncle's old car\nOur head teacher\nThe neighbour upstairs", "back": "Decks", "hold": "Hold the phone sideways on your forehead, with the screen facing your friends.", "start": "Start", "yes": "Correct", "no": "Pass", "quit": "End", "fix": "Marked something wrong? Tap it to fix it.", "again": "Next round", "other": "Another deck", "sound": "Sound", "cat": "A cat holding a card that says cat on its forehead, unaware of it", "card": "cat"},
+en:{...{"title": "From The Dome", "tag": "The word is on your forehead. Everyone knows it but you.", "how": "How do you want to play?", "pick": "Pick a deck", "set": "Settings", "level": "Difficulty", "time": "Round length", "teams": "Who’s playing?", "pLab": "Player’s name", "pAdd": "Add", "laps": "Turns each", "nt": "How many teams?", "tl": "Turns per team", "tie": "Play a tie-break", "replay": "Play again", "toHome": "Home", "edOpen": "Edit cards", "edNote": "Tap a card you don’t like and it won’t come up again. Tap it again to bring it back. This only applies in this browser.", "edDeck": "Deck", "edFind": "Find a card", "edOut": "Removed cards", "edCopy": "Copy the list", "edBack": "Bring them all back", "tilt": "Tilt to play", "getHead": "Get it on your phone", "getBtn": "Download", "newVer": "A new version is ready.", "newBtn": "Refresh", "songHead": "Songs", "goldHead": "Golden card", "goldNote": "One hidden hard word each round is worth 3 points. The golden card is hard even when you play on Easy.", "goldTag": "Golden card, 3 points", "reset": "Reset score", "ownHead": "Write your own deck", "ownLab": "One word per line. Once there are 5, “Our deck” shows up in the list.", "ownNote": "Saved in this browser.", "ownPh": "Uncle's old car\nOur head teacher\nThe neighbour upstairs", "back": "Decks", "hold": "Hold the phone sideways on your forehead, with the screen facing your friends.", "start": "Start", "yes": "Correct", "no": "Pass", "quit": "End", "redo": "Reset", "fix": "Marked something wrong? Tap it to fix it.", "again": "Next round", "other": "Another deck", "sound": "Sound", "cat": "A cat holding a card that says cat on its forehead, unaware of it", "card": "cat"},
  modes:{anlat:['Describe','Say anything except the word itself.'],sus:['Mime','No talking. Hands, arms and faces only.'],tek:['One word','Give a single one-word clue for each card.'],sarki:['Hum it','Hum it, whistle it or dance to it. Don’t say the title.']},songs:{1990:'1990s',2000:'2000s',2010:'2010s',2020:'2020s',all:'All songs'},gen:{all:'All',pop:'Pop',rap:'Rap and R&B',dance:'Dance'},genLab:'Music genre',genAll:g=>g+', all years',
  levels:[['kolay','Easy'],['zor','Hard'],['hepsi','All']],teamOpt:[[0,'Just play'],[1,'Teams'],[2,'Players']],next:'Up now: ',nextBtn:'Next: ',nextTeam:'Next round',see:'See the winner',kinds:['Normal','Easier','Child'],kindNote:['Same deck and time as everyone else, but different words for each player.','Easy words from the same deck, same time as everyone else.','Easy words from the deck you pick, minus any that aren’t for children. The Alcohol deck is swapped for simple children’s words.'],kindSet:(n,k)=>`${n}: ${k}, change`,need:'Add at least 2 players to start.',dup:'That name is already in.',full:'You can add up to 12 players.',del:n=>'Remove '+n,done:(a,b)=>`${a}/${b} turns`,
- noLim:'No limit',edCount:(a,b)=>`${b} of ${a} cards removed.`,edNone:'No cards match that search.',edDone:'Copied',edSure:'Sure? Tap again',won:(n,many)=>n+(many?' win!':' wins!'),draw:'It’s a draw!',wonSub:p=>`First place with ${p} ${p===1?'point':'points'}.`,drawSub:(a,p)=>`${a}: ${p} ${p===1?'point':'points'} each.`,and:' and ',team:['Pomegranates','Olives','Figs','Oranges','Blueberries','Hazelnuts'],turn:'Your turn',sec:'s',own:'Our deck',mix:'Mixed',
+ redoSure:'Sure?',redoMsg:'That round didn’t count and the turn hasn’t moved on. Pick another deck.',noLim:'No limit',edCount:(a,b)=>`${b} of ${a} cards removed.`,edNone:'No cards match that search.',edDone:'Copied',edSure:'Sure? Tap again',won:(n,many)=>n+(many?' win!':' wins!'),draw:'It’s a draw!',wonSub:p=>`First place with ${p} ${p===1?'point':'points'}.`,drawSub:(a,p)=>`${a}: ${p} ${p===1?'point':'points'} each.`,and:' and ',team:['Pomegranates','Olives','Figs','Oranges','Blueberries','Hazelnuts'],turn:'Your turn',sec:'s',own:'Our deck',mix:'Mixed',
  tiltOn:'Turn on motion sensor',tiltOff:'Turn off sensor',tilt0:'While it’s off, tap the screen to play.',tilt1:'On. Tilt forward: correct. Tilt back: pass.',tiltWait:'Looking for the sensor…',tiltNo:'The sensor isn’t available on this device or in this app. You can play by tapping.',
  info:(t,m,n,s)=>`${t} seconds, ${m.toLowerCase()}, ${n} ${s?'songs':'words'}.`,
  tapHow:'Tap with your right hand: correct. Left hand: pass.',tiltHow:'Tilt forward if you got it, back to pass. If the sensor stops, use taps: ',
@@ -343,7 +343,14 @@ const songs=()=>{const l=S.lang==='en'?'en':'tr',q=SARKILAR[l],t=L(),Y=[1990,200
 const OWN=/cocuk|kids|anne|sunal|disney|super|icki|drinks|hp|charmed|twilight|vampir|simpsons|cizgi|toon|oyun|games/; // karışık desteye girmeyenler
 const HIDE=/^(cocuk|en-kids)$/; // menüde yok: yalnızca içki destesinde çocuk oyuncunun yerine geçer
 const decks=(lev=S.level)=>{const o=ownWords(),en=S.lang==='en',D=(en?EN:DESTELER).map(d=>({...d,w:keep(d.id,words(d,lev)),g:keep(d.id,W(d.zor||d.altin))}));return[...songs(),...(o.length>=5?[{id:'own',n:L().own,c:'#ffffff',k:1,i:'M10 46l3-12L36 11l9 9-23 23zM31 16l9 9',w:o}]:[]),...D,{...MIX,wide:(D.filter(d=>!HIDE.test(d.id)&&d.w.length).length+(o.length>=5))%2===0,id:en?'en-mix':MIX.id,n:L().mix,w:[...new Set(D.filter(d=>!OWN.test(d.id)).flatMap(d=>d.w))],g:D.filter(d=>!OWN.test(d.id)).flatMap(d=>d.g)}]};
-const show=id=>{for(const x of['home','ready','play','result','win','edit'])$(x).hidden=x!==id;scrollTo(0,0);if(id==='home'&&newer)return location.reload();$('fresh').hidden=true};
+/* Tam ekran: tur başlayınca telefonun çubukları gizlenir, ana ekranda geri gelir. iPhone buna izin vermez, orada bir şey olmaz.
+   Geri tuşu: turdayken oyunu kapatmaz, öbür ekranlarda ana ekrana döner. */
+const bars=on=>{try{const d=document,e=d.documentElement,now=d.fullscreenElement||d.webkitFullscreenElement;
+  if(on&&!now&&matchMedia('(pointer:coarse)').matches)(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e,{navigationUI:'hide'})?.catch?.(()=>{});
+  if(!on&&now)(d.exitFullscreen||d.webkitExitFullscreen)?.call(d)?.catch?.(()=>{})}catch(e){}};
+const trail=on=>{if(window.claude)return;try{if(on&&!history.state?.k)history.pushState({k:1},'');if(!on&&history.state?.k)history.back()}catch(e){}};
+addEventListener('popstate',()=>{if(!$('home').hidden)return;if(!$('play').hidden)trail(true);else{home();show('home')}});
+const show=id=>{if(id==='home')bars(false);trail(id!=='home');for(const x of['home','ready','play','result','win','edit'])$(x).hidden=x!==id;scrollTo(0,0);if(id==='home'&&newer)return location.reload();$('fresh').hidden=true};
 
 /* oyuncular: sıra, en az oynayan ilk kişide */
 /* Sıra: herkes eşit sayıda tur oynar. j: sonradan gelenin kaçırdığı tur sayısı.
@@ -457,6 +464,7 @@ $('tilt').onclick=async()=>{
 
 /* hazırlık */
 function ready(){
+  $('redoMsg').hidden=true;
   const t=L(),set=turnSet(),dk=set.deck,mode=dk.m==='sarki'?'sarki':dk.m?'sus':S.mode;
   $('rName').textContent=(dk.full||dk.n).replace('–','\u2060–\u2060');
   $('rInfo').textContent=t.info(set.time,t.modes[mode][0],dk.w.length,mode==='sarki');
@@ -508,11 +516,12 @@ const cls=c=>$('play').className=c;
 let wake;
 async function start(){
   if(S.tilt)listen();
+  bars(true);
   if(S.teams!==2&&Date.now()-S.last>108e5)S.seen=[]; // serbest oyunda 3 saat ara: yeni gece
   S.last=Date.now();
   tone(440,.05);
   const g=G={on:false,lock:true,log:[],...turnSet(),sec:-1};g.left=g.time;g.n=0;g.goldAt=S.gold?2+Math.floor(Math.random()*Math.max(2,Math.round(g.time/15))):0;
-  show('play');cls('wait');
+  calm();show('play');cls('wait');
   try{wake=await navigator.wakeLock?.request('screen')}catch(e){}
   for(const t of[L().up,'3','2','1']){if(G!==g)return;put(t);if(t.length<2)tone(520);await new Promise(r=>setTimeout(r,t.length<2?850:1500))}
   if(G!==g)return;
@@ -549,6 +558,15 @@ function finish(){
 $('yes').onclick=()=>{if(!live())mark(true)};
 $('no').onclick=()=>{if(!live())mark(false)};
 $('quit').onclick=()=>{if(G?.on)finish();else{G=null;home();show('home')}};
+/* Sıfırla: yanlış deste seçildiyse tur hiç oynanmamış sayılır. Puan yok, sıra aynı kişide. Gösterilen kelimeler yine de tekrar çıkmaz. */
+let sure;
+const calm=()=>{clearTimeout(sure);sure=0;$('redo').className='';$('redo').textContent=L().redo};
+$('redo').onclick=()=>{
+  if(G?.log.length&&!sure){$('redo').className='sure';$('redo').textContent=L().redoSure;sure=setTimeout(calm,3000);return}
+  calm();G=null;try{wake?.release()}catch(e){}
+  save();home();show('home');$('redoMsg').textContent=L().redoMsg;$('redoMsg').hidden=false;$('pickH').scrollIntoView();
+};
+$('play').addEventListener('click',()=>{if(!$('play').hidden)bars(true)}); // geri kaydırınca çubuklar çıktıysa yeniden gizle
 $('start').onclick=start;$('again').onclick=()=>G?.who&&over()?win():ready();
 addEventListener('keydown',e=>{if($('play').hidden||e.repeat)return;if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();mark(true)}if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();mark(false)}});
 
@@ -637,7 +655,7 @@ if(canSW){
   setInterval(check,36e5);
 }
 
-home();
+trail(false);home();
 const boot=window.claude?.hot;if(boot?.ready)boot.ready(d=>{load(d);$('own').value=S.own;tiltKey='';home()});
 }
 </script>
