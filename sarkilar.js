@@ -433,7 +433,10 @@ The Sign / Ace of Base
 * Freedom! '90 / George Michael
 * Back for Good / Take That
 Ironic / Alanis Morissette
-* Lovefool / The Cardigans`,
+* Lovefool / The Cardigans
+What Is Love / Haddaway
+Blue (Da Ba Dee) / Eiffel 65
+Cotton Eye Joe / Rednex`,
 rap:`
 Ice Ice Baby / Vanilla Ice
 U Can't Touch This / MC Hammer
@@ -481,10 +484,8 @@ November Rain / Guns N' Roses
 What's Up? / 4 Non Blondes
 All the Small Things / blink-182`,
 dance:`
-What Is Love / Haddaway
 Rhythm Is a Dancer / Snap!
 * The Power / Snap!
-Blue (Da Ba Dee) / Eiffel 65
 Around the World / Daft Punk
 * Children / Robert Miles
 Freed from Desire / Gala
@@ -493,7 +494,6 @@ No Limit / 2 Unlimited
 * Be My Lover / La Bouche
 Firestarter / The Prodigy
 Sandstorm / Darude
-Cotton Eye Joe / Rednex
 Scatman / Scatman John
 * Show Me Love / Robin S.
 Gonna Make You Sweat / C+C Music Factory
@@ -534,7 +534,11 @@ A Thousand Miles / Vanessa Carlton
 Paparazzi / Lady Gaga
 Party in the U.S.A. / Miley Cyrus
 * Fireflies / Owl City
-* Valerie / Mark Ronson, Amy Winehouse`,
+* Valerie / Mark Ronson, Amy Winehouse
+* Murder on the Dancefloor / Sophie Ellis-Bextor
+When Love Takes Over / David Guetta, Kelly Rowland
+Dragostea Din Tei / O-Zone
+Everytime We Touch / Cascada`,
 rap:`
 Crazy in Love / Beyoncé, Jay-Z
 Single Ladies / Beyoncé
@@ -597,18 +601,14 @@ Somebody Told Me / The Killers
 * Supermassive Black Hole / Muse
 Sugar, We're Goin Down / Fall Out Boy`,
 dance:`
-* Murder on the Dancefloor / Sophie Ellis-Bextor
 One More Time / Daft Punk
 Harder, Better, Faster, Stronger / Daft Punk
 * Satisfaction / Benny Benassi
 * Call on Me / Eric Prydz
-When Love Takes Over / David Guetta, Kelly Rowland
 * World, Hold On / Bob Sinclar
 Love Generation / Bob Sinclar
 Heaven / DJ Sammy
-Dragostea Din Tei / O-Zone
 Axel F / Crazy Frog
-Everytime We Touch / Cascada
 Evacuate the Dancefloor / Cascada`},
  2010:{
 pop:`
@@ -663,30 +663,30 @@ Señorita / Shawn Mendes, Camila Cabello
 Look What You Made Me Do / Taylor Swift
 Let Her Go / Passenger
 All About That Bass / Meghan Trainor
-* Attention / Charlie Puth`,
-dance:`
+* Attention / Charlie Puth
 Get Lucky / Daft Punk, Pharrell Williams
 Party Rock Anthem / LMFAO
 Wake Me Up / Avicii
+Hey Brother / Avicii
 * Titanium / David Guetta, Sia
 We Found Love / Rihanna, Calvin Harris
 Closer / The Chainsmokers, Halsey
-Levels / Avicii
-Hey Brother / Avicii
-Don't You Worry Child / Swedish House Mafia
-* Clarity / Zedd, Foxes
 Lean On / Major Lazer, DJ Snake, MØ
-* Animals / Martin Garrix
-Turn Down for What / DJ Snake, Lil Jon
-* Latch / Disclosure, Sam Smith
 This Is What You Came For / Calvin Harris, Rihanna
-Summer / Calvin Harris
-* Feel So Close / Calvin Harris
-Faded / Alan Walker
 Something Just Like This / The Chainsmokers, Coldplay
 Rather Be / Clean Bandit, Jess Glynne
 Rockabye / Clean Bandit, Sean Paul, Anne-Marie
-Gangnam Style / PSY`,
+Gangnam Style / PSY
+* Latch / Disclosure, Sam Smith`,
+dance:`
+Levels / Avicii
+Don't You Worry Child / Swedish House Mafia
+* Clarity / Zedd, Foxes
+* Animals / Martin Garrix
+Turn Down for What / DJ Snake, Lil Jon
+Summer / Calvin Harris
+* Feel So Close / Calvin Harris
+Faded / Alan Walker`,
 rock:`
 Radioactive / Imagine Dragons
 Believer / Imagine Dragons
@@ -797,7 +797,10 @@ Wildflower / Billie Eilish
 We Can't Be Friends / Ariana Grande
 Pink Pony Club / Chappell Roan
 Hot to Go! / Chappell Roan
-That's So True / Gracie Abrams`,
+That's So True / Gracie Abrams
+I'm Good (Blue) / David Guetta, Bebe Rexha
+* Break My Soul / Beyoncé
+Cold Heart / Elton John, Dua Lipa`,
 rock:`
 Good 4 U / Olivia Rodrigo
 Heat Waves / Glass Animals
@@ -825,9 +828,6 @@ Leave the Door Open / Silk Sonic
 Kiss Me More / Doja Cat, SZA
 * Good Days / SZA
 * Essence / Wizkid, Tems`,
-dance:`
-I'm Good (Blue) / David Guetta, Bebe Rexha
-* Break My Soul / Beyoncé
-Cold Heart / Elton John, Dua Lipa`},
+dance:``},
 },
 };
