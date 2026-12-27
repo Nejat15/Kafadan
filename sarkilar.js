@@ -38,7 +38,7 @@ Ay İnanmıyorum / Aşkın Nur Yengi
 * Serserim Benim / Aşkın Nur Yengi
 * Çok Uzaklarda / Nilüfer
 Yalan / Candan Erçetin
-* Umurumda Değil / Candan Erçetin
+* Umrumda Değil / Candan Erçetin
 Ayı / Barış Manço
 Müsaadenizle Çocuklar / Barış Manço
 Ali Desidero / MFÖ
@@ -49,7 +49,6 @@ Macera Dolu Amerika / Rafet El Roman
 Sevdik Sevdalandık / Reyhan Karaca
 Ankara'dan Abim Geldi / Grup Gündoğarken
 Ateşini Yolla Bana / Hakan Peker
-Karam / Hakan Peker
 * Olmadı Yar / Asya
 * Delice Bir Sevda / Ege
 Hovarda / Emel Müftüoğlu
@@ -137,7 +136,9 @@ Muamma / Atiye
 Olmaz Oğlan / Hepsi
 Vitrin / Ajda Pekkan
 * Keskin Bıçak / Sezen Aksu
-Seviyorum Sevmiyorum / Nil Karaibrahimgil`,
+Seviyorum Sevmiyorum / Nil Karaibrahimgil
+Özledim / Murat Boz
+Karam / Hakan Peker`,
 rock:`
 Cambaz / mor ve ötesi
 Bir Derdim Var / mor ve ötesi
@@ -219,7 +220,6 @@ Yabancı / Sıla
 * Afitap / Sıla
 * Love Me Back / Can Bonomo
 Derdim Olsun / Reynmen
-Leila / Reynmen
 Eteği Belinde / Manuş Baba
 * Es / Mustafa Ceceli
 * İstersen / Buray
@@ -240,7 +240,6 @@ Zorun Ne Sevgilim / İrem Derici
 Sözde Ayrılık / Gülşen
 Bir İhtimal Biliyorum / Gülşen
 Geri Dönüş Olsa / Murat Boz
-Özledim / Murat Boz
 * Gel / Mabel Matiz
 Naber / Hande Yener
 * Bodrum / Hande Yener
@@ -262,9 +261,6 @@ Utanmazsan Unutmam / Adamlar
 Zombi / Adamlar
 * Acının İlacı / Adamlar
 Hikaye / Adamlar
-Dip / Madrigal
-Seni Dert Etmeler / Madrigal
-Belki / Dedublüman
 Öyle Dertli / Duman
 Anason / Zakkum
 * Mey / Model
@@ -281,7 +277,6 @@ Alo / Ezhel
 Pavyon / Ezhel
 * Küvet / Ezhel
 Heyecanı Yok / Gazapizm
-Unutulacak Dünler / Gazapizm
 * Ölüler Dirilerden Çalacak / Gazapizm
 Gömün Beni Çukura / Eypio
 * Naim / Eypio
@@ -331,7 +326,8 @@ Canın Beni Çekti / Melike Şahin
 Çıkmaz Bir Sokakta / Semicenk
 Hileli / manifest, Ajda Pekkan
 Amatör / manifest
-* Snap / manifest`,
+* Snap / manifest
+Leila / Reynmen`,
 rap:`
 Bi Sonraki Hayatımda Gel / Ezhel, Murda
 Bul Beni / Ezhel
@@ -362,9 +358,13 @@ Sebebi Yar / BLOK3
 * Habibi / BLOK3, Stefflon Don
 HAVHAVHAV / Lvbel C5
 Çooook Pardon / Lvbel C5, AKDO
-* Bana Ne Bu Sevdalardan / Ezhel`,
+* Bana Ne Bu Sevdalardan / Ezhel
+Unutulacak Dünler / Gazapizm`,
 rock:`
-Sana Güvenmiyorum / Dedublüman, Aleyna Tilki`},
+Sana Güvenmiyorum / Dedublüman, Aleyna Tilki
+Seni Dert Etmeler / Madrigal
+Dip / Madrigal
+Belki / Dedublüman`},
  x:{
 arabesk:`
 Batsın Bu Dünya / Orhan Gencebay
@@ -712,7 +712,8 @@ Feel It Still / Portugal. The Man
 A Sky Full of Stars / Coldplay
 Paradise / Coldplay
 Pompeii / Bastille
-We Are Young / fun., Janelle Monáe`,
+We Are Young / fun., Janelle Monáe
+Beggin' / Måneskin`,
 rap:`
 * Hotline Bling / Drake
 Old Town Road / Lil Nas X
@@ -739,7 +740,8 @@ Run the World (Girls) / Beyoncé
 Work / Rihanna, Drake
 Fancy / Iggy Azalea, Charli XCX
 * Trap Queen / Fetty Wap
-Truth Hurts / Lizzo`},
+Truth Hurts / Lizzo
+* The Box / Roddy Ricch`},
  2020:{
 pop:`
 Save Your Tears / The Weeknd
@@ -801,7 +803,6 @@ Good 4 U / Olivia Rodrigo
 Heat Waves / Glass Animals
 Too Sweet / Hozier
 * Stick Season / Noah Kahan
-Beggin' / Måneskin
 * I Wanna Be Your Slave / Måneskin
 Enemy / Imagine Dragons, JID
 Bones / Imagine Dragons
@@ -818,7 +819,6 @@ Woman / Doja Cat
 Luther / Kendrick Lamar, SZA
 Snooze / SZA
 * Cuff It / Beyoncé
-* The Box / Roddy Ricch
 Super Freaky Girl / Nicki Minaj
 First Class / Jack Harlow
 Leave the Door Open / Silk Sonic
