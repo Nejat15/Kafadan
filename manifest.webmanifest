@@ -6,7 +6,7 @@
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#ffc92b",
   "theme_color": "#ffc92b",
   "categories": ["games", "entertainment"],
