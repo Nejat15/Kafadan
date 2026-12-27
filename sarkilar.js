@@ -487,7 +487,6 @@ dance:`
 Rhythm Is a Dancer / Snap!
 * The Power / Snap!
 Around the World / Daft Punk
-* Children / Robert Miles
 Freed from Desire / Gala
 * Mr. Vain / Culture Beat
 No Limit / 2 Unlimited
@@ -603,7 +602,6 @@ Sugar, We're Goin Down / Fall Out Boy`,
 dance:`
 One More Time / Daft Punk
 Harder, Better, Faster, Stronger / Daft Punk
-* Satisfaction / Benny Benassi
 * Call on Me / Eric Prydz
 * World, Hold On / Bob Sinclar
 Love Generation / Bob Sinclar
@@ -682,7 +680,6 @@ dance:`
 Levels / Avicii
 Don't You Worry Child / Swedish House Mafia
 * Clarity / Zedd, Foxes
-* Animals / Martin Garrix
 Turn Down for What / DJ Snake, Lil Jon
 Summer / Calvin Harris
 * Feel So Close / Calvin Harris
